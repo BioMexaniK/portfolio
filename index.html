@@ -159,6 +159,29 @@
       margin-bottom: 32px;
     }
 
+    .hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-avatar {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--border-strong), 0 8px 20px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+    }
+
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
@@ -186,7 +209,7 @@
       font-size: 17px;
       color: var(--text-secondary);
       max-width: 780px;
-      margin-bottom: 24px;
+      margin-bottom: 0;
     }
 
     .hero-stats {
@@ -794,6 +817,17 @@
         grid-template-columns: 1fr;
       }
 
+      .hero-header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .hero-avatar {
+        width: 96px;
+        height: 96px;
+      }
+
       .hero,
       .case-card {
         padding: 22px;
@@ -880,7 +914,18 @@
 
       .hero-lead {
         font-size: 12px;
-        margin-bottom: 14px;
+        margin-bottom: 0;
+      }
+
+      .hero-header {
+        gap: 18px;
+        margin-bottom: 12px;
+      }
+
+      .hero-avatar {
+        width: 92px;
+        height: 92px;
+        box-shadow: 0 0 0 1px #cbd5e1;
       }
 
       .hero-stats {
@@ -1193,11 +1238,16 @@
   <main class="container">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-eyebrow">Открыт к удалённой работе · AI-first разработка продуктов</div>
-      <h1>Проектирую и запускаю веб-продукты, внутренние инструменты и AI-системы</h1>
-      <p class="hero-lead">
-        Собираю рабочие цифровые продукты от бизнес-задачи и архитектуры до живой эксплуатации с помощью AI-агентов разработки (Claude Code, Codex). Соединяю 16+ лет опыта в операционном управлении, продажах и логистике с современным AI-first циклом разработки.
-      </p>
+      <div class="hero-header">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">Открыт к удалённой работе · AI-first разработка продуктов</div>
+          <h1>Артём Пискулин — проектирую и запускаю веб-продукты и AI-системы</h1>
+          <p class="hero-lead">
+            Собираю рабочие цифровые продукты от бизнес-задачи и архитектуры до живой эксплуатации с помощью AI-агентов разработки (Claude Code, Codex). Соединяю 16+ лет опыта в операционном управлении, продажах и логистике с современным AI-first циклом разработки.
+          </p>
+        </div>
+        <img class="hero-avatar" src="assets/avatar.jpg" alt="Артём Пискулин" />
+      </div>
 
       <div class="hero-stats">
         <div class="stat-card">
@@ -1343,8 +1393,8 @@
 
         <div class="gallery">
           <figure class="shot-card">
-            <div class="shot-thumb" data-full="assets/gaudi-telegram.png" data-caption="Рабочее место менеджеров в Telegram: темы по клиентам со статусами, дайджест и передача лида (персональные данные скрыты)">
-              <img src="assets/gaudi-telegram.png" alt="Рабочее место менеджеров GAUDI в Telegram" loading="lazy" />
+            <div class="shot-thumb" data-full="assets/gaudi-telegram.jpg" data-caption="Рабочее место менеджеров в Telegram: темы по клиентам со статусами, дайджест и передача лида (персональные данные скрыты)">
+              <img src="assets/gaudi-telegram.jpg" alt="Рабочее место менеджеров GAUDI в Telegram" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
               <span>Рабочее место менеджеров в Telegram (данные клиентов скрыты)</span>
@@ -1352,8 +1402,8 @@
             </figcaption>
           </figure>
           <figure class="shot-card">
-            <div class="shot-thumb contain" data-full="assets/gaudi-miniapp.png" data-caption="Telegram Mini App: аналитика по каналам, воронка действий в виджете сайта и динамика обращений">
-              <img src="assets/gaudi-miniapp.png" alt="Telegram Mini App панель аналитики GAUDI" loading="lazy" />
+            <div class="shot-thumb contain" data-full="assets/gaudi-miniapp.jpg" data-caption="Telegram Mini App: аналитика по каналам, воронка действий в виджете сайта и динамика обращений">
+              <img src="assets/gaudi-miniapp.jpg" alt="Telegram Mini App панель аналитики GAUDI" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
               <span>Telegram Mini App: аналитика по каналам и виджету</span>
@@ -1497,8 +1547,8 @@
 
         <div class="gallery">
           <figure class="shot-card">
-            <div class="shot-thumb" data-full="assets/pricing-admin.png" data-caption="Конструктор цен для администраторов: визуализация структуры цены по 1 034 SKU, сценарии рынков и фильтры (артикулы и коммерческие цифры скрыты)">
-              <img src="assets/pricing-admin.png" alt="Веб-конструктор цен для администраторов" loading="lazy" />
+            <div class="shot-thumb" data-full="assets/pricing-admin.jpg" data-caption="Конструктор цен для администраторов: визуализация структуры цены по 1 034 SKU, сценарии рынков и фильтры (артикулы и коммерческие цифры скрыты)">
+              <img src="assets/pricing-admin.jpg" alt="Веб-конструктор цен для администраторов" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
               <span>Конструктор цен для админов (артикулы и цены скрыты)</span>
@@ -1506,8 +1556,8 @@
             </figcaption>
           </figure>
           <figure class="shot-card">
-            <div class="shot-thumb" data-full="assets/pricing-managers.png" data-caption="Конструктор региональных прайсов для менеджеров: выбор дилера, скидки по категориям с контролем порогов и экспорт в XLSX (пороги скрыты)">
-              <img src="assets/pricing-managers.png" alt="Веб-конструктор региональных прайсов для менеджеров" loading="lazy" />
+            <div class="shot-thumb" data-full="assets/pricing-managers.jpg" data-caption="Конструктор региональных прайсов для менеджеров: выбор дилера, скидки по категориям с контролем порогов и экспорт в XLSX (пороги скрыты)">
+              <img src="assets/pricing-managers.jpg" alt="Веб-конструктор региональных прайсов для менеджеров" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
               <span>Конструктор прайсов для менеджеров (пороги скидок скрыты)</span>
@@ -1644,8 +1694,8 @@
 
         <div class="gallery gallery-single">
           <figure class="shot-card">
-            <div class="shot-thumb" data-full="assets/saas-admin.png" data-caption="Веб-админка SaaS-платформы (MVP на dev): статус готовности продавца, очередь диалогов для менеджеров и встроенный чат онбординг-интервью (брендинг скрыт)">
-              <img src="assets/saas-admin.png" alt="Веб-админка мультитенантной AI SaaS-платформы" loading="lazy" />
+            <div class="shot-thumb" data-full="assets/saas-admin.jpg" data-caption="Веб-админка SaaS-платформы (MVP на dev): статус готовности продавца, очередь диалогов для менеджеров и встроенный чат онбординг-интервью (брендинг скрыт)">
+              <img src="assets/saas-admin.jpg" alt="Веб-админка мультитенантной AI SaaS-платформы" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
               <span>Веб-админка и встроенный чат онбординг-интервью (MVP на dev, бренд скрыт)</span>
