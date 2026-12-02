@@ -7,25 +7,31 @@
   <meta name="description" content="Портфолио Артёма Пискулина: проектирование и запуск веб-продуктов и AI-систем (AI-first). Кейсы: GAUDI Decor, облачная система ценообразования B2B, SaaS-платформа AI-сотрудников." />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-muted: #f1f5f9;
-      --surface-accent: #ecfdf5;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #0f766e;
-      --accent-dark: #115e59;
-      --accent-soft: #ccfbf1;
-      --blue: #1d4ed8;
-      --blue-soft: #eff6ff;
-      --amber: #b45309;
-      --amber-soft: #fef3c7;
-      --radius: 14px;
-      --radius-sm: 8px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --bg-canvas: #f2f8f9;
+      --backdrop-static:
+        radial-gradient(64vmax 54vmax at 12% 8%, rgba(14, 138, 152, 0.13), transparent 68%),
+        radial-gradient(58vmax 52vmax at 92% 18%, rgba(8, 102, 118, 0.11), transparent 68%),
+        radial-gradient(46vmax 40vmax at 84% 88%, rgba(206, 174, 128, 0.14), transparent 70%),
+        #f2f8f9;
+      --decor-contour: rgba(11, 122, 138, 0.24);
+      --decor-sand: rgba(198, 158, 104, 0.42);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-muted: #edf4f6;
+      --surface-accent: #e6f6f8;
+      --border: rgba(15, 76, 92, 0.12);
+      --border-strong: rgba(15, 76, 92, 0.22);
+      --text: #0b2229;
+      --text-secondary: #39545d;
+      --text-muted: #5a7680;
+      --accent: #0b7a8a;
+      --accent-dark: #075866;
+      --accent-border: #9ad8e0;
+      --blue: #0e6088;
+      --blue-soft: #e6f3fa;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 6px rgba(7, 62, 74, 0.05), 0 12px 30px rgba(7, 62, 74, 0.05);
       --max-w: 1020px;
     }
 
@@ -41,10 +47,12 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      background: var(--bg-canvas);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      min-height: 100vh;
     }
 
     a {
@@ -56,13 +64,105 @@
       text-decoration: underline;
     }
 
+    /* Animated Isolines Backdrop (calm sea-teal + warm sand contour) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--backdrop-static);
+      contain: strict;
+    }
+
+    .iso-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .iso-svg {
+      position: absolute;
+      width: 138vmax;
+      height: 138vmax;
+      overflow: visible;
+      fill: none;
+      stroke: var(--decor-contour);
+      stroke-width: 1.35;
+      vector-effect: non-scaling-stroke;
+      will-change: transform;
+    }
+
+    .iso-svg path {
+      vector-effect: non-scaling-stroke;
+    }
+
+    .iso-a {
+      right: -56vmax;
+      top: -62vmax;
+      opacity: 0.72;
+      animation: isoTurn 110s linear infinite;
+    }
+
+    .iso-b {
+      left: -68vmax;
+      bottom: -80vmax;
+      opacity: 0.56;
+      animation: isoTurn 145s linear infinite reverse;
+    }
+
+    .iso-sand {
+      stroke: var(--decor-sand);
+      stroke-width: 1.6;
+    }
+
+    @keyframes isoTurn {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .parallax-slow,
+      .parallax-fast {
+        will-change: transform;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+      }
+      .parallax-slow {
+        animation-name: riseSlow;
+      }
+      .parallax-fast {
+        animation-name: riseFast;
+      }
+    }
+
+    @keyframes riseSlow {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(0, -8vh, 0); }
+    }
+
+    @keyframes riseFast {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(0, -20vh, 0) rotate(-5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .iso-svg,
+      .parallax-slow,
+      .parallax-fast {
+        animation: none !important;
+      }
+    }
+
     /* Navigation */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(248, 250, 252, 0.9);
-      backdrop-filter: blur(10px);
+      background: rgba(242, 248, 249, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -73,7 +173,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -85,27 +185,53 @@
     }
 
     .brand span {
-      color: var(--text-muted);
-      font-weight: 500;
+      color: var(--accent);
+      font-weight: 600;
       margin-left: 6px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       flex-wrap: wrap;
       font-size: 14px;
     }
 
-    .nav-links a {
+    .nav-links a:not(.btn) {
       color: var(--text-secondary);
       font-weight: 500;
     }
 
-    .nav-links a:hover {
+    .nav-links a:not(.btn):hover {
       color: var(--accent);
       text-decoration: none;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(11, 122, 138, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
     }
 
     .btn {
@@ -114,7 +240,7 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: var(--radius-sm);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
@@ -132,13 +258,14 @@
     }
 
     .btn-outline {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.85);
       color: var(--text);
       border-color: var(--border-strong);
     }
 
     .btn-outline:hover {
-      background: var(--surface-muted);
+      background: var(--surface-solid);
+      border-color: var(--accent);
       text-decoration: none;
     }
 
@@ -146,13 +273,23 @@
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 40px 24px 80px;
+      padding: 36px 24px 80px;
+    }
+
+    /* Frosted Glass Surfaces */
+    .hero,
+    .case-card,
+    .approach-card,
+    .skill-card,
+    .timeline {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
     }
 
     /* Hero */
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 36px;
       box-shadow: var(--shadow);
@@ -173,12 +310,12 @@
     }
 
     .hero-avatar {
-      width: 124px;
-      height: 124px;
+      width: 126px;
+      height: 126px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--surface);
-      box-shadow: 0 0 0 1px var(--border-strong), 0 8px 20px rgba(15, 23, 42, 0.08);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--accent-border), 0 10px 24px rgba(7, 88, 102, 0.14);
       flex-shrink: 0;
     }
 
@@ -190,23 +327,23 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--accent-dark);
       background: var(--surface-accent);
-      border: 1px solid #a7f3d0;
-      padding: 4px 10px;
+      border: 1px solid var(--accent-border);
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(28px, 4vw, 38px);
-      line-height: 1.18;
-      letter-spacing: -0.025em;
       margin-bottom: 14px;
     }
 
+    .hero h1 {
+      font-size: clamp(26px, 3.8vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
     .hero-lead {
-      font-size: 17px;
+      font-size: 16.5px;
       color: var(--text-secondary);
       max-width: 780px;
       margin-bottom: 0;
@@ -222,23 +359,23 @@
     }
 
     .stat-card {
-      background: var(--bg);
+      background: rgba(242, 248, 249, 0.85);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 14px 16px;
     }
 
     .stat-value {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--text);
-      margin-bottom: 2px;
+      color: var(--accent-dark);
+      margin-bottom: 3px;
     }
 
     .stat-label {
       font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.4;
+      color: var(--text-secondary);
+      line-height: 1.42;
     }
 
     .hero-actions {
@@ -282,10 +419,9 @@
     }
 
     .approach-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 18px;
+      box-shadow: 0 2px 10px rgba(7, 62, 74, 0.03);
     }
 
     .approach-num {
@@ -307,22 +443,20 @@
     }
 
     .honest-note {
-      background: var(--surface-accent);
-      border: 1px solid #a7f3d0;
+      background: rgba(230, 246, 248, 0.92);
+      border: 1px solid var(--accent-border);
       border-radius: var(--radius-sm);
       padding: 14px 18px;
       font-size: 14px;
-      color: #064e3b;
+      color: #07444f;
     }
 
     .honest-note strong {
-      color: #022c22;
+      color: #042d35;
     }
 
     /* Case study card */
     .case-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 32px;
       box-shadow: var(--shadow);
@@ -358,13 +492,13 @@
     .badge-prod {
       background: var(--surface-accent);
       color: var(--accent-dark);
-      border-color: #a7f3d0;
+      border-color: var(--accent-border);
     }
 
     .badge-mvp {
       background: var(--blue-soft);
       color: var(--blue);
-      border-color: #bfdbfe;
+      border-color: #a6d4ee;
     }
 
     .badge-nda {
@@ -374,7 +508,7 @@
     }
 
     .case-card h3 {
-      font-size: 23px;
+      font-size: 22.5px;
       line-height: 1.25;
       letter-spacing: -0.02em;
       margin-bottom: 8px;
@@ -413,7 +547,7 @@
 
     /* Architecture SVG wrapper */
     .arch-box {
-      background: var(--bg);
+      background: rgba(242, 248, 249, 0.85);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 18px;
@@ -446,11 +580,11 @@
     }
 
     .sub-heading {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--text-muted);
+      color: var(--accent-dark);
       margin-bottom: 10px;
     }
 
@@ -484,7 +618,7 @@
     }
 
     .panel-muted {
-      background: var(--bg);
+      background: rgba(242, 248, 249, 0.85);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 18px;
@@ -492,7 +626,7 @@
 
     .try-box {
       background: var(--surface-accent);
-      border: 1px solid #a7f3d0;
+      border: 1px solid var(--accent-border);
       border-radius: var(--radius-sm);
       padding: 16px 18px;
       margin: 18px 0;
@@ -507,7 +641,7 @@
 
     .try-box code {
       background: #ffffff;
-      border: 1px solid #a7f3d0;
+      border: 1px solid var(--accent-border);
       padding: 1px 6px;
       border-radius: 4px;
       font-size: 13px;
@@ -521,7 +655,7 @@
     }
 
     .tool-subcard {
-      background: var(--bg);
+      background: rgba(242, 248, 249, 0.85);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 16px;
@@ -551,9 +685,9 @@
     .tag {
       font-size: 12.5px;
       font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      background: rgba(230, 246, 248, 0.72);
+      border: 1px solid rgba(11, 122, 138, 0.18);
       padding: 4px 10px;
       border-radius: 6px;
     }
@@ -566,8 +700,6 @@
     }
 
     .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 20px;
     }
@@ -575,6 +707,7 @@
     .skill-card h3 {
       font-size: 16px;
       margin-bottom: 10px;
+      color: var(--accent-dark);
     }
 
     .skill-card p {
@@ -596,7 +729,7 @@
     }
 
     .shot-card {
-      background: var(--bg);
+      background: rgba(242, 248, 249, 0.9);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       overflow: hidden;
@@ -606,7 +739,7 @@
 
     .shot-thumb {
       position: relative;
-      background: #0f172a;
+      background: #0b2229;
       cursor: zoom-in;
       overflow: hidden;
       aspect-ratio: 16 / 10;
@@ -625,7 +758,7 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-      transition: transform 0.2s ease;
+      transition: transform 0.22s ease;
     }
 
     .shot-thumb.contain img {
@@ -659,8 +792,8 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(4px);
+      background: rgba(7, 30, 38, 0.9);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -690,7 +823,7 @@
     }
 
     .lightbox-caption {
-      color: #e2e8f0;
+      color: #e2f1f4;
       font-size: 13.5px;
       text-align: center;
     }
@@ -698,16 +831,16 @@
     /* Timeline for past experience */
     .timeline {
       margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px 28px;
+      box-shadow: var(--shadow);
     }
 
     .timeline-title {
       font-size: 16px;
       font-weight: 700;
       margin-bottom: 16px;
+      color: var(--text);
     }
 
     .timeline-list {
@@ -767,8 +900,8 @@
     /* Footer */
     .footer-card {
       margin-top: 40px;
-      background: var(--text);
-      color: #f8fafc;
+      background: linear-gradient(135deg, #073842 0%, #0b5664 100%);
+      color: #f4fbfc;
       border-radius: var(--radius);
       padding: 28px 32px;
       display: flex;
@@ -776,6 +909,7 @@
       align-items: center;
       gap: 20px;
       flex-wrap: wrap;
+      box-shadow: var(--shadow);
     }
 
     .footer-card h2 {
@@ -785,7 +919,7 @@
 
     .footer-card p {
       font-size: 14px;
-      color: #cbd5e1;
+      color: #c5e3e8;
     }
 
     .footer-contacts {
@@ -795,13 +929,13 @@
     }
 
     .footer-contacts .btn-outline {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .footer-contacts .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     /* Responsive (screen only, never affects A4 print) */
@@ -857,9 +991,20 @@
         line-height: 1.42;
       }
 
+      .backdrop,
       .topbar,
       .no-print {
         display: none !important;
+      }
+
+      .hero,
+      .case-card,
+      .approach-card,
+      .skill-card,
+      .timeline {
+        background: #ffffff;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
       }
 
       .container {
@@ -899,7 +1044,7 @@
         padding: 20px 22px;
         margin-bottom: 14px;
         box-shadow: none;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #b8d5da;
       }
 
       .hero-eyebrow {
@@ -908,7 +1053,7 @@
       }
 
       .hero h1 {
-        font-size: 22px;
+        font-size: 21px;
         margin-bottom: 8px;
       }
 
@@ -925,7 +1070,7 @@
       .hero-avatar {
         width: 92px;
         height: 92px;
-        box-shadow: 0 0 0 1px #cbd5e1;
+        box-shadow: 0 0 0 1px #9ad8e0;
       }
 
       .hero-stats {
@@ -958,6 +1103,7 @@
       .approach-card {
         padding: 12px;
         box-shadow: none;
+        border: 1px solid #d2e4e8;
         break-inside: avoid;
       }
 
@@ -979,7 +1125,7 @@
         padding: 16px 18px;
         margin-bottom: 0;
         box-shadow: none;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #b8d5da;
       }
 
       .case-top {
@@ -1144,6 +1290,7 @@
 
       .skill-card {
         padding: 12px 14px;
+        border: 1px solid #d2e4e8;
         break-inside: avoid;
       }
 
@@ -1159,6 +1306,8 @@
       .timeline {
         margin-top: 12px;
         padding: 14px 18px;
+        box-shadow: none;
+        border: 1px solid #b8d5da;
       }
 
       .timeline-title {
@@ -1199,8 +1348,8 @@
       .footer-card {
         margin-top: 14px;
         padding: 14px 18px;
-        background: #0f172a;
-        color: #f8fafc;
+        background: #073842;
+        color: #f4fbfc;
         break-inside: avoid;
       }
 
@@ -1210,7 +1359,7 @@
 
       .footer-card p {
         font-size: 10.5px;
-        color: #cbd5e1;
+        color: #c5e3e8;
       }
 
       .footer-contacts .btn {
@@ -1221,16 +1370,26 @@
   </style>
 </head>
 <body>
+  <!-- Calm animated isolines backdrop (populated deterministically via JS) -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="iso-layer parallax-slow"><svg id="iso-a" class="iso-svg iso-a" viewBox="0 0 1000 1000"></svg></div>
+    <div class="iso-layer parallax-fast"><svg id="iso-b" class="iso-svg iso-b" viewBox="0 0 1000 1000"></svg></div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">Артём Пискулин <span>· AI Product Engineer</span></div>
+      <div class="brand"><span data-i18n="brand_name" style="color:var(--text);margin-left:0;font-weight:700;">Артём Пискулин</span> <span>· AI Product Engineer</span></div>
       <nav class="nav-links">
-        <a href="#approach">Подход</a>
+        <a href="#approach" data-i18n="nav_approach">Подход</a>
         <a href="#case-gaudi">GAUDI</a>
-        <a href="#case-pricing">Ценообразование ЕС</a>
+        <a href="#case-pricing" data-i18n="nav_pricing">Ценообразование ЕС</a>
         <a href="#case-saas">AI SaaS MVP</a>
-        <a href="#background">Опыт</a>
-        <a class="btn btn-outline no-print" href="Artem_Piskulin_Portfolio.pdf" download>Скачать PDF</a>
+        <a href="#background" data-i18n="nav_experience">Опыт</a>
+        <div class="lang-switch no-print" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-set-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <a id="pdf-btn" class="btn btn-outline no-print" href="Artem_Piskulin_Portfolio.pdf" download data-i18n="btn_pdf">Скачать PDF</a>
       </nav>
     </div>
   </header>
@@ -1240,9 +1399,9 @@
     <section class="hero">
       <div class="hero-header">
         <div class="hero-copy">
-          <div class="hero-eyebrow">Открыт к удалённой работе · AI-first разработка продуктов</div>
-          <h1>Артём Пискулин — проектирую и запускаю веб-продукты и AI-системы</h1>
-          <p class="hero-lead">
+          <div class="hero-eyebrow" data-i18n="hero_eyebrow">Открыт к удалённой работе · AI-first разработка продуктов</div>
+          <h1 data-i18n="hero_title">Артём Пискулин — проектирую и запускаю веб-продукты и AI-системы</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
             Собираю рабочие цифровые продукты от бизнес-задачи и архитектуры до живой эксплуатации с помощью AI-агентов разработки (Claude Code, Codex). Соединяю 16+ лет опыта в операционном управлении, продажах и логистике с современным AI-first циклом разработки.
           </p>
         </div>
@@ -1251,57 +1410,57 @@
 
       <div class="hero-stats">
         <div class="stat-card">
-          <div class="stat-value">3 системы в 2026</div>
-          <div class="stat-label">2 продукта в живой эксплуатации у B2B-заказчика + 1 собранный SaaS MVP на dev-сервере</div>
+          <div class="stat-value" data-i18n="stat1_val">3 системы в 2026</div>
+          <div class="stat-label" data-i18n="stat1_lbl">2 продукта в живой эксплуатации у B2B-заказчика + 1 собранный SaaS MVP на dev-сервере</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">AI-first цикл</div>
-          <div class="stat-label">Архитектура, декомпозиция, постановка задач ИИ-агентам, тестирование, выкат и поддержка</div>
+          <div class="stat-value" data-i18n="stat2_val">AI-first цикл</div>
+          <div class="stat-label" data-i18n="stat2_lbl">Архитектура, декомпозиция, постановка задач ИИ-агентам, тестирование, выкат и поддержка</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">16+ лет в бизнесе</div>
-          <div class="stat-label">Понимаю процессы продаж, закупок, логистики и финансов — делаю инструменты, которыми реально пользуются</div>
+          <div class="stat-value" data-i18n="stat3_val">16+ лет в бизнесе</div>
+          <div class="stat-label" data-i18n="stat3_lbl">Понимаю процессы продаж, закупок, логистики и финансов — делаю инструменты, которыми реально пользуются</div>
         </div>
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#case-gaudi">Смотреть кейсы</a>
-        <a class="btn btn-outline" href="#contacts">Связаться</a>
-        <span class="hero-meta">Удалённо · Europe/Moscow (UTC+3)</span>
+        <a class="btn btn-primary" href="#case-gaudi" data-i18n="btn_cases">Смотреть кейсы</a>
+        <a class="btn btn-outline" href="#contacts" data-i18n="btn_contact">Связаться</a>
+        <span class="hero-meta" data-i18n="hero_meta">Удалённо · Europe/Moscow (UTC+3)</span>
       </div>
     </section>
 
     <!-- APPROACH -->
     <section id="approach">
       <div class="section-header">
-        <div class="section-kicker">Метод работы</div>
-        <h2>Как я создаю продукты</h2>
+        <div class="section-kicker" data-i18n="app_kicker">Метод работы</div>
+        <h2 data-i18n="app_title">Как я создаю продукты</h2>
       </div>
 
       <div class="approach-grid">
         <div class="approach-card">
           <div class="approach-num">01</div>
-          <h3>Архитектура и продукт</h3>
-          <p>Разбираю задачу бизнеса, проектирую пользовательские сценарии, роли, структуру данных и границы компонентов.</p>
+          <h3 data-i18n="app1_t">Архитектура и продукт</h3>
+          <p data-i18n="app1_d">Разбираю задачу бизнеса, проектирую пользовательские сценарии, роли, структуру данных и границы компонентов.</p>
         </div>
         <div class="approach-card">
           <div class="approach-num">02</div>
-          <h3>Постановка задач ИИ</h3>
-          <p>Работаю с Claude Code и Codex как с командой инженеров: формулирую спецификации, ограничения и критерии приёмки.</p>
+          <h3 data-i18n="app2_t">Постановка задач ИИ</h3>
+          <p data-i18n="app2_d">Работаю с Claude Code и Codex как с командой инженеров: формулирую спецификации, ограничения и критерии приёмки.</p>
         </div>
         <div class="approach-card">
           <div class="approach-num">03</div>
-          <h3>Проверка и тестирование</h3>
-          <p>Прогоняю живые сценарии в каналах и интерфейсах, разбираю баг-репорты, оцениваю задержки, качество и стоимость LLM.</p>
+          <h3 data-i18n="app3_t">Проверка и тестирование</h3>
+          <p data-i18n="app3_d">Прогоняю живые сценарии в каналах и интерфейсах, разбираю баг-репорты, оцениваю задержки, качество и стоимость LLM.</p>
         </div>
         <div class="approach-card">
           <div class="approach-num">04</div>
-          <h3>Безопасный выкат</h3>
-          <p>Выстраиваю дисциплину релизов: бэкапы, версионирование, автоматические проверки и smoke-тесты перед обновлением.</p>
+          <h3 data-i18n="app4_t">Безопасный выкат</h3>
+          <p data-i18n="app4_d">Выстраиваю дисциплину релизов: бэкапы, версионирование, автоматические проверки и smoke-тесты перед обновлением.</p>
         </div>
       </div>
 
-      <div class="honest-note">
+      <div class="honest-note" data-i18n-html="honest_note">
         <strong>Честное позиционирование:</strong> код в проектах пишут AI-агенты по моим задачам и архитектурным требованиям; я не позиционирую себя как классического программиста для ручного кодинга с нуля. Моя ценность — скорость превращения сложной бизнес-задачи в продуманный, проверенный и работающий веб-продукт.
       </div>
     </section>
@@ -1309,19 +1468,19 @@
     <!-- CASE 1: GAUDI -->
     <section id="case-gaudi">
       <div class="section-header">
-        <div class="section-kicker">Кейс 01 · Открытый проект</div>
-        <h2>Мультиканальный ИИ-продавец и рабочее место менеджеров</h2>
+        <div class="section-kicker" data-i18n="c1_kicker">Кейс 01 · Открытый проект</div>
+        <h2 data-i18n="c1_title">Мультиканальный ИИ-продавец и рабочее место менеджеров</h2>
       </div>
 
       <article class="case-card">
         <div class="case-top">
           <div>
             <div class="case-badges">
-              <span class="badge badge-prod">Живой продакшн</span>
+              <span class="badge badge-prod" data-i18n="badge_prod">Живой продакшн</span>
               <span class="badge badge-nda">GAUDI Decor · gaudidecor.eu</span>
             </div>
-            <h3>ИИ-агент Tony + Telegram-кабинет команды + Mini App аналитика</h3>
-            <p class="case-subtitle">
+            <h3 data-i18n="c1_h3">ИИ-агент Tony + Telegram-кабинет команды + Mini App аналитика</h3>
+            <p class="case-subtitle" data-i18n="c1_sub">
               Агент консультирует клиентов по каталогу из 900+ позиций на 8 языках, рассчитывает материал и клей, собирает контакты и передаёт диалог менеджеру, а команда видит все обращения и аналитику в одном месте.
             </p>
           </div>
@@ -1329,63 +1488,63 @@
 
         <div class="case-meta-grid">
           <div>
-            <div class="meta-item-label">Заказчик</div>
-            <div class="meta-item-val">GAUDI Decor (архитектурный декор, ЕС)</div>
+            <div class="meta-item-label" data-i18n="m_client">Заказчик</div>
+            <div class="meta-item-val" data-i18n="c1_m1">GAUDI Decor (архитектурный декор, ЕС)</div>
           </div>
           <div>
-            <div class="meta-item-label">Каналы</div>
-            <div class="meta-item-val">Сайт, Telegram, WhatsApp, e-mail</div>
+            <div class="meta-item-label" data-i18n="m_channels">Каналы</div>
+            <div class="meta-item-val" data-i18n="c1_m2">Сайт, Telegram, WhatsApp, e-mail</div>
           </div>
           <div>
-            <div class="meta-item-label">Моя роль</div>
-            <div class="meta-item-val">Продукт, архитектура, задачи ИИ, тесты, выкат</div>
+            <div class="meta-item-label" data-i18n="m_role">Моя роль</div>
+            <div class="meta-item-val" data-i18n="c1_m3">Продукт, архитектура, задачи ИИ, тесты, выкат</div>
           </div>
           <div>
-            <div class="meta-item-label">Статус</div>
-            <div class="meta-item-val">Работает на живом сайте, 490+ коммитов</div>
+            <div class="meta-item-label" data-i18n="m_status">Статус</div>
+            <div class="meta-item-val" data-i18n="c1_m4">Работает на живом сайте, 490+ коммитов</div>
           </div>
         </div>
 
         <div class="arch-box">
-          <div class="arch-title">Архитектура решения</div>
-          <svg viewBox="0 0 860 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Архитектура ИИ-продавца GAUDI">
-            <rect x="10" y="20" width="180" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="100" y="47" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Клиент (4 канала)</text>
-            <text x="100" y="68" text-anchor="middle" fill="#475569" font-size="11.5">Сайт · Telegram · WA · Mail</text>
+          <div class="arch-title" data-i18n="c1_arch">Архитектура решения</div>
+          <svg viewBox="0 0 860 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GAUDI AI Seller Architecture">
+            <rect x="10" y="20" width="180" height="72" rx="10" fill="#ffffff" stroke="#b8d5da" stroke-width="1.5"/>
+            <text x="100" y="47" text-anchor="middle" fill="#0b2229" font-size="13" font-weight="700" data-i18n="s1_n1">Клиент (4 канала)</text>
+            <text x="100" y="68" text-anchor="middle" fill="#39545d" font-size="11.5" data-i18n="s1_n1s">Сайт · Telegram · WA · Mail</text>
 
-            <path d="M190 56 H235" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow1)"/>
+            <path d="M190 56 H235" stroke="#0b7a8a" stroke-width="2" marker-end="url(#arrow1)"/>
 
-            <rect x="235" y="20" width="200" height="72" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>
-            <text x="335" y="47" text-anchor="middle" fill="#064e3b" font-size="13" font-weight="700">ИИ-агент Tony</text>
-            <text x="335" y="68" text-anchor="middle" fill="#0f766e" font-size="11.5">n8n + OpenAI API · расчёты</text>
+            <rect x="235" y="20" width="200" height="72" rx="10" fill="#e6f6f8" stroke="#0b7a8a" stroke-width="1.5"/>
+            <text x="335" y="47" text-anchor="middle" fill="#07444f" font-size="13" font-weight="700" data-i18n="s1_n2">ИИ-агент Tony</text>
+            <text x="335" y="68" text-anchor="middle" fill="#0b7a8a" font-size="11.5" data-i18n="s1_n2s">n8n + OpenAI API · расчёты</text>
 
-            <path d="M435 56 H480" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow1)"/>
+            <path d="M435 56 H480" stroke="#0b7a8a" stroke-width="2" marker-end="url(#arrow1)"/>
 
-            <rect x="480" y="20" width="180" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="570" y="47" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Данные</text>
-            <text x="570" y="68" text-anchor="middle" fill="#475569" font-size="11.5">Airtable (каталог) · Supabase</text>
+            <rect x="480" y="20" width="180" height="72" rx="10" fill="#ffffff" stroke="#b8d5da" stroke-width="1.5"/>
+            <text x="570" y="47" text-anchor="middle" fill="#0b2229" font-size="13" font-weight="700" data-i18n="s1_n3">Данные</text>
+            <text x="570" y="68" text-anchor="middle" fill="#39545d" font-size="11.5" data-i18n="s1_n3s">Airtable (каталог) · Supabase</text>
 
-            <path d="M570 92 V116" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow2)"/>
-            <path d="M335 92 V116" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow2)"/>
+            <path d="M570 92 V116" stroke="#5a7680" stroke-width="1.5" marker-end="url(#arrow2)"/>
+            <path d="M335 92 V116" stroke="#5a7680" stroke-width="1.5" marker-end="url(#arrow2)"/>
 
-            <rect x="190" y="118" width="275" height="60" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="327" y="143" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Рабочее место менеджеров (Telegram)</text>
-            <text x="327" y="162" text-anchor="middle" fill="#475569" font-size="11.5">Тема на клиента · перехват · дайджест 08:00</text>
+            <rect x="190" y="118" width="275" height="60" rx="10" fill="#ffffff" stroke="#b8d5da" stroke-width="1.5"/>
+            <text x="327" y="143" text-anchor="middle" fill="#0b2229" font-size="13" font-weight="700" data-i18n="s1_n4">Рабочее место менеджеров (Telegram)</text>
+            <text x="327" y="162" text-anchor="middle" fill="#39545d" font-size="11.5" data-i18n="s1_n4s">Тема на клиента · перехват · дайджест 08:00</text>
 
-            <rect x="485" y="118" width="225" height="60" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-            <text x="597" y="143" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">Telegram Mini App</text>
-            <text x="597" y="162" text-anchor="middle" fill="#1d4ed8" font-size="11.5">Воронка · каналы · роли · расходы</text>
+            <rect x="485" y="118" width="225" height="60" rx="10" fill="#e6f3fa" stroke="#0e6088" stroke-width="1.5"/>
+            <text x="597" y="143" text-anchor="middle" fill="#083d57" font-size="13" font-weight="700">Telegram Mini App</text>
+            <text x="597" y="162" text-anchor="middle" fill="#0e6088" font-size="11.5" data-i18n="s1_n5s">Воронка · каналы · роли · расходы</text>
 
-            <path d="M190 148 H95 V92" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow1)"/>
-            <text x="95" y="168" text-anchor="middle" fill="#475569" font-size="11">Ответ менеджера</text>
-            <text x="95" y="183" text-anchor="middle" fill="#475569" font-size="11">→ в канал клиента</text>
+            <path d="M190 148 H95 V92" stroke="#0b7a8a" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow1)"/>
+            <text x="95" y="168" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s1_ret1">Ответ менеджера</text>
+            <text x="95" y="183" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s1_ret2">→ в канал клиента</text>
 
             <defs>
               <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7a8a"/>
               </marker>
               <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5a7680"/>
               </marker>
             </defs>
           </svg>
@@ -1393,47 +1552,46 @@
 
         <div class="gallery">
           <figure class="shot-card">
-            <div class="shot-thumb" data-full="assets/gaudi-telegram.jpg" data-caption="Рабочее место менеджеров в Telegram: темы по клиентам со статусами, дайджест и передача лида (персональные данные скрыты)">
+            <div class="shot-thumb" data-full="assets/gaudi-telegram.jpg" data-caption-key="c1_cap1_full" data-caption="Рабочее место менеджеров в Telegram: темы по клиентам со статусами, дайджест и передача лида (персональные данные скрыты)">
               <img src="assets/gaudi-telegram.jpg" alt="Рабочее место менеджеров GAUDI в Telegram" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
-              <span>Рабочее место менеджеров в Telegram (данные клиентов скрыты)</span>
-              <span class="shot-zoom-hint no-print">Увеличить</span>
+              <span data-i18n="c1_cap1">Рабочее место менеджеров в Telegram (данные клиентов скрыты)</span>
+              <span class="shot-zoom-hint no-print" data-i18n="zoom">Увеличить</span>
             </figcaption>
           </figure>
           <figure class="shot-card">
-            <div class="shot-thumb contain" data-full="assets/gaudi-miniapp.jpg" data-caption="Telegram Mini App: аналитика по каналам, воронка действий в виджете сайта и динамика обращений">
+            <div class="shot-thumb contain" data-full="assets/gaudi-miniapp.jpg" data-caption-key="c1_cap2_full" data-caption="Telegram Mini App: аналитика по каналам, воронка действий в виджете сайта и динамика обращений">
               <img src="assets/gaudi-miniapp.jpg" alt="Telegram Mini App панель аналитики GAUDI" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
-              <span>Telegram Mini App: аналитика по каналам и виджету</span>
-              <span class="shot-zoom-hint no-print">Увеличить</span>
+              <span data-i18n="c1_cap2">Telegram Mini App: аналитика по каналам и виджету</span>
+              <span class="shot-zoom-hint no-print" data-i18n="zoom">Увеличить</span>
             </figcaption>
           </figure>
         </div>
 
         <div class="try-box">
-          <h4>Можно проверить вживую на <a href="https://gaudidecor.eu" target="_blank" rel="noopener noreferrer">gaudidecor.eu</a></h4>
-          Откройте сайт, нажмите иконку чата справа внизу (над Telegram/WhatsApp), подтвердите согласие и напишите:
-          <code>Show me cornices for a 3 m ceiling</code>, затем <code>Calculate roughly how much I need</code>.
+          <h4 data-i18n-html="c1_try_h">Можно проверить вживую на <a href="https://gaudidecor.eu" target="_blank" rel="noopener noreferrer">gaudidecor.eu</a></h4>
+          <span data-i18n-html="c1_try_b">Откройте сайт, нажмите иконку чата справа внизу (над Telegram/WhatsApp), подтвердите согласие и напишите: <code>Show me cornices for a 3 m ceiling</code>, затем <code>Calculate roughly how much I need</code>.</span>
         </div>
 
         <div class="case-columns">
           <div>
-            <div class="sub-heading">Мой вклад</div>
+            <div class="sub-heading" data-i18n="my_contrib">Мой вклад</div>
             <ul class="clean-list">
-              <li><strong>Продукт и сценарии:</strong> спроектировал воронку консультации, расчёта материала/клея, сбора контакта и передачи менеджеру.</li>
-              <li><strong>Рабочее место команды:</strong> придумал схему «1 клиент = 1 тема в Telegram-группе» со статусными иконками, перехватом в один клик, автовозвратом бота через 60 минут и утренней сводкой.</li>
-              <li><strong>Аналитика и контроль:</strong> спроектировал Mini App (воронка, фильтры, роли владельца и менеджера, скрытие блока расходов от менеджеров).</li>
-              <li><strong>Надёжность и выкат:</strong> задал правила отказоустойчивости (при сбое — алерт в группу и скрытие виджета на сайте), тестировал каналы, разбирал баги через <code>/bug</code>.</li>
+              <li data-i18n-html="c1_l1"><strong>Продукт и сценарии:</strong> спроектировал воронку консультации, расчёта материала/клея, сбора контакта и передачи менеджеру.</li>
+              <li data-i18n-html="c1_l2"><strong>Рабочее место команды:</strong> придумал схему «1 клиент = 1 тема в Telegram-группе» со статусными иконками, перехватом в один клик, автовозвратом бота через 60 минут и утренней сводкой.</li>
+              <li data-i18n-html="c1_l3"><strong>Аналитика и контроль:</strong> спроектировал Mini App (воронка, фильтры, роли владельца и менеджера, скрытие блока расходов от менеджеров).</li>
+              <li data-i18n-html="c1_l4"><strong>Надёжность и выкат:</strong> задал правила отказоустойчивости (при сбое — алерт в группу и скрытие виджета на сайте), тестировал каналы, разбирал баги через <code>/bug</code>.</li>
             </ul>
           </div>
           <div class="panel-muted">
-            <div class="sub-heading">Реализация с ИИ и результат</div>
+            <div class="sub-heading" data-i18n="ai_impl">Реализация с ИИ и результат</div>
             <ul class="clean-list">
-              <li>Код, узлы n8n и скрипты сборки/выката создавались через Claude Code и Codex по моим спецификациям и критериям приёмки.</li>
-              <li>Перед релизом запускаются автоматическая проверка живой системы и smoke-тест, чтобы правки не ломали сайт.</li>
-              <li>Модели LLM подбирались по замерам задержки и стоимости; расходы видны владельцу в панели.</li>
+              <li data-i18n="c1_r1">Код, узлы n8n и скрипты сборки/выката создавались через Claude Code и Codex по моим спецификациям и критериям приёмки.</li>
+              <li data-i18n="c1_r2">Перед релизом запускаются автоматическая проверка живой системы и smoke-тест, чтобы правки не ломали сайт.</li>
+              <li data-i18n="c1_r3">Модели LLM подбирались по замерам задержки и стоимости; расходы видны владельцу в панели.</li>
             </ul>
           </div>
         </div>
@@ -1447,7 +1605,7 @@
           <span class="tag">WhatsApp Cloud API</span>
           <span class="tag">IMAP</span>
           <span class="tag">GitHub Pages</span>
-          <span class="tag">Python (релизные скрипты)</span>
+          <span class="tag" data-i18n="t_py_rel">Python (релизные скрипты)</span>
           <span class="tag">Claude Code &amp; Codex</span>
         </div>
       </article>
@@ -1456,19 +1614,19 @@
     <!-- CASE 2: EU PRICING WEB TOOLS -->
     <section id="case-pricing">
       <div class="section-header">
-        <div class="section-kicker">Кейс 02 · Обезличенный B2B-проект (NDA)</div>
-        <h2>Облачная система ценообразования и региональных прайсов</h2>
+        <div class="section-kicker" data-i18n="c2_kicker">Кейс 02 · Обезличенный B2B-проект (NDA)</div>
+        <h2 data-i18n="c2_title">Облачная система ценообразования и региональных прайсов</h2>
       </div>
 
       <article class="case-card">
         <div class="case-top">
           <div>
             <div class="case-badges">
-              <span class="badge badge-prod">Живой продакшн</span>
-              <span class="badge badge-nda">NDA · Международный B2B-дистрибьютор (ЕС)</span>
+              <span class="badge badge-prod" data-i18n="badge_prod">Живой продакшн</span>
+              <span class="badge badge-nda" data-i18n="c2_nda">NDA · Международный B2B-дистрибьютор (ЕС)</span>
             </div>
-            <h3>Пересборка расчётной модели (1 000+ SKU) + два связанных веб-приложения</h3>
-            <p class="case-subtitle">
+            <h3 data-i18n="c2_h3">Пересборка расчётной модели (1 000+ SKU) + два связанных веб-приложения</h3>
+            <p class="case-subtitle" data-i18n="c2_sub">
               Решили проблему хаотичных Excel-прайсов: отделили администрирование расчётной модели от работы менеджеров и перенесли управление ассортиментом, сценариями и генерацией прайс-листов в облачные веб-инструменты.
             </p>
           </div>
@@ -1476,59 +1634,59 @@
 
         <div class="case-meta-grid">
           <div>
-            <div class="meta-item-label">Масштаб</div>
-            <div class="meta-item-val">1 000+ SKU, несколько рынков ЕС</div>
+            <div class="meta-item-label" data-i18n="m_scale">Масштаб</div>
+            <div class="meta-item-val" data-i18n="c2_m1">1 000+ SKU, несколько рынков ЕС</div>
           </div>
           <div>
-            <div class="meta-item-label">Артефакты</div>
-            <div class="meta-item-val">2 веб-приложения + мастер-модель Excel</div>
+            <div class="meta-item-label" data-i18n="m_artifacts">Артефакты</div>
+            <div class="meta-item-val" data-i18n="c2_m2">2 веб-приложения + мастер-модель Excel</div>
           </div>
           <div>
-            <div class="meta-item-label">Моя роль</div>
-            <div class="meta-item-val">Логика модели, архитектура, UX, релизы</div>
+            <div class="meta-item-label" data-i18n="m_role">Моя роль</div>
+            <div class="meta-item-val" data-i18n="c2_m3">Логика модели, архитектура, UX, релизы</div>
           </div>
           <div>
-            <div class="meta-item-label">Статус</div>
-            <div class="meta-item-val">В рабочей эксплуатации</div>
+            <div class="meta-item-label" data-i18n="m_status">Статус</div>
+            <div class="meta-item-val" data-i18n="c2_m4">В рабочей эксплуатации</div>
           </div>
         </div>
 
         <div class="arch-box">
-          <div class="arch-title">Архитектура двух веб-инструментов</div>
-          <svg viewBox="0 0 860 175" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Архитектура системы ценообразования">
-            <rect x="10" y="45" width="175" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="97" y="73" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Мастер-модель Excel</text>
-            <text x="97" y="94" text-anchor="middle" fill="#475569" font-size="11.5">Источники · правила · проверки</text>
+          <div class="arch-title" data-i18n="c2_arch">Архитектура двух веб-инструментов</div>
+          <svg viewBox="0 0 860 175" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cloud Pricing System Architecture">
+            <rect x="10" y="45" width="175" height="76" rx="10" fill="#ffffff" stroke="#b8d5da" stroke-width="1.5"/>
+            <text x="97" y="73" text-anchor="middle" fill="#0b2229" font-size="13" font-weight="700" data-i18n="s2_n1">Мастер-модель Excel</text>
+            <text x="97" y="94" text-anchor="middle" fill="#39545d" font-size="11.5" data-i18n="s2_n1s">Источники · правила · проверки</text>
 
-            <path d="M185 83 H225" stroke="#0f766e" stroke-width="2" marker-end="url(#p-arrow1)"/>
+            <path d="M185 83 H225" stroke="#0b7a8a" stroke-width="2" marker-end="url(#p-arrow1)"/>
 
-            <rect x="225" y="18" width="215" height="130" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>
-            <text x="332" y="44" text-anchor="middle" fill="#064e3b" font-size="13" font-weight="700">Веб-инструмент 1 (Админ)</text>
-            <text x="332" y="65" text-anchor="middle" fill="#0f766e" font-size="11.5">Конструктор цен и ассортимента</text>
-            <text x="332" y="88" text-anchor="middle" fill="#475569" font-size="11">· +/- SKU прямо из браузера</text>
-            <text x="332" y="106" text-anchor="middle" fill="#475569" font-size="11">· Сценарии рынков и логистики</text>
-            <text x="332" y="124" text-anchor="middle" fill="#475569" font-size="11">· Бэкапы и optimistic locking</text>
+            <rect x="225" y="18" width="215" height="130" rx="10" fill="#e6f6f8" stroke="#0b7a8a" stroke-width="1.5"/>
+            <text x="332" y="44" text-anchor="middle" fill="#07444f" font-size="13" font-weight="700" data-i18n="s2_n2">Веб-инструмент 1 (Админ)</text>
+            <text x="332" y="65" text-anchor="middle" fill="#0b7a8a" font-size="11.5" data-i18n="s2_n2s">Конструктор цен и ассортимента</text>
+            <text x="332" y="88" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s2_n2b1">· +/- SKU прямо из браузера</text>
+            <text x="332" y="106" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s2_n2b2">· Сценарии рынков и логистики</text>
+            <text x="332" y="124" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s2_n2b3">· Бэкапы и optimistic locking</text>
 
-            <path d="M440 83 H480" stroke="#0f766e" stroke-width="2" marker-end="url(#p-arrow1)"/>
+            <path d="M440 83 H480" stroke="#0b7a8a" stroke-width="2" marker-end="url(#p-arrow1)"/>
 
-            <rect x="480" y="45" width="150" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="555" y="73" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Cloud JSON</text>
-            <text x="555" y="94" text-anchor="middle" fill="#475569" font-size="11">snapshot + валидатор</text>
+            <rect x="480" y="45" width="150" height="76" rx="10" fill="#ffffff" stroke="#b8d5da" stroke-width="1.5"/>
+            <text x="555" y="73" text-anchor="middle" fill="#0b2229" font-size="12.5" font-weight="700">Cloud JSON</text>
+            <text x="555" y="94" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s2_n3s">snapshot + валидатор</text>
 
-            <path d="M630 83 H665" stroke="#1d4ed8" stroke-width="2" marker-end="url(#p-arrow3)"/>
+            <path d="M630 83 H665" stroke="#0e6088" stroke-width="2" marker-end="url(#p-arrow3)"/>
 
-            <rect x="665" y="25" width="185" height="116" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-            <text x="757" y="52" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">Веб-инструмент 2</text>
-            <text x="757" y="72" text-anchor="middle" fill="#1d4ed8" font-size="11.5">Для менеджеров</text>
-            <text x="757" y="96" text-anchor="middle" fill="#475569" font-size="11">· Региональные прайсы</text>
-            <text x="757" y="114" text-anchor="middle" fill="#475569" font-size="11">· Безопасный экспорт XLSX</text>
+            <rect x="665" y="25" width="185" height="116" rx="10" fill="#e6f3fa" stroke="#0e6088" stroke-width="1.5"/>
+            <text x="757" y="52" text-anchor="middle" fill="#083d57" font-size="13" font-weight="700" data-i18n="s2_n4">Веб-инструмент 2</text>
+            <text x="757" y="72" text-anchor="middle" fill="#0e6088" font-size="11.5" data-i18n="s2_n4s">Для менеджеров</text>
+            <text x="757" y="96" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s2_n4b1">· Региональные прайсы</text>
+            <text x="757" y="114" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s2_n4b2">· Безопасный экспорт XLSX</text>
 
             <defs>
               <marker id="p-arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7a8a"/>
               </marker>
               <marker id="p-arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e6088"/>
               </marker>
             </defs>
           </svg>
@@ -1536,51 +1694,51 @@
 
         <div class="tools-grid">
           <div class="tool-subcard">
-            <h4>1. Конструктор цен (для администраторов)</h4>
-            <p>Управление ассортиментом (добавление и вывод SKU) напрямую в облачном <code>snapshot.json</code>, расчёт сценариев по странам и схемам поставки, подгрузка справочных цен, защита от перезаписи версий (<code>meta.rev</code>) и автоматическая ротация бэкапов.</p>
+            <h4 data-i18n="c2_t1_h">1. Конструктор цен (для администраторов)</h4>
+            <p data-i18n-html="c2_t1_p">Управление ассортиментом (добавление и вывод SKU) напрямую в облачном <code>snapshot.json</code>, расчёт сценариев по странам и схемам поставки, подгрузка справочных цен, защита от перезаписи версий (<code>meta.rev</code>) и автоматическая ротация бэкапов.</p>
           </div>
           <div class="tool-subcard">
-            <h4>2. Конструктор региональных прайсов (для менеджеров)</h4>
-            <p>Отдельное веб-приложение, читающее только проверенный мастер-файл (с авто-валидацией целостности). Менеджер быстро собирает клиентский прайс-лист в XLSX без доступа к внутренней себестоимости и без риска сломать формулы.</p>
+            <h4 data-i18n="c2_t2_h">2. Конструктор региональных прайсов (для менеджеров)</h4>
+            <p data-i18n="c2_t2_p">Отдельное веб-приложение, читающее только проверенный мастер-файл (с авто-валидацией целостности). Менеджер быстро собирает клиентский прайс-лист в XLSX без доступа к внутренней себестоимости и без риска сломать формулы.</p>
           </div>
         </div>
 
         <div class="gallery">
           <figure class="shot-card">
-            <div class="shot-thumb" data-full="assets/pricing-admin.jpg" data-caption="Конструктор цен для администраторов: визуализация структуры цены по 1 034 SKU, сценарии рынков и фильтры (артикулы и коммерческие цифры скрыты)">
+            <div class="shot-thumb" data-full="assets/pricing-admin.jpg" data-caption-key="c2_cap1_full" data-caption="Конструктор цен для администраторов: визуализация структуры цены по 1 034 SKU, сценарии рынков и фильтры (артикулы и коммерческие цифры скрыты)">
               <img src="assets/pricing-admin.jpg" alt="Веб-конструктор цен для администраторов" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
-              <span>Конструктор цен для админов (артикулы и цены скрыты)</span>
-              <span class="shot-zoom-hint no-print">Увеличить</span>
+              <span data-i18n="c2_cap1">Конструктор цен для админов (артикулы и цены скрыты)</span>
+              <span class="shot-zoom-hint no-print" data-i18n="zoom">Увеличить</span>
             </figcaption>
           </figure>
           <figure class="shot-card">
-            <div class="shot-thumb" data-full="assets/pricing-managers.jpg" data-caption="Конструктор региональных прайсов для менеджеров: выбор дилера, скидки по категориям с контролем порогов и экспорт в XLSX (пороги скрыты)">
+            <div class="shot-thumb" data-full="assets/pricing-managers.jpg" data-caption-key="c2_cap2_full" data-caption="Конструктор региональных прайсов для менеджеров: выбор дилера, скидки по категориям с контролем порогов и экспорт в XLSX (пороги скрыты)">
               <img src="assets/pricing-managers.jpg" alt="Веб-конструктор региональных прайсов для менеджеров" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
-              <span>Конструктор прайсов для менеджеров (пороги скидок скрыты)</span>
-              <span class="shot-zoom-hint no-print">Увеличить</span>
+              <span data-i18n="c2_cap2">Конструктор прайсов для менеджеров (пороги скидок скрыты)</span>
+              <span class="shot-zoom-hint no-print" data-i18n="zoom">Увеличить</span>
             </figcaption>
           </figure>
         </div>
 
         <div class="case-columns">
           <div>
-            <div class="sub-heading">Мой вклад</div>
+            <div class="sub-heading" data-i18n="my_contrib">Мой вклад</div>
             <ul class="clean-list">
-              <li><strong>Расчётная архитектура:</strong> пересобрал модель с чётким разделением исходных данных, правил, расчётов и контрольных проверок.</li>
-              <li><strong>Продуктовое разделение:</strong> предложил развести админский и менеджерский контуры, чтобы защитить мастер-данные и ускорить выпуск прайсов.</li>
-              <li><strong>Управление и приёмка:</strong> ставил задачи ИИ-агентам по модулям, сверял расчёты, проверял синхронизацию Excel и облачных JSON-снимков при обновлении ассортимента.</li>
+              <li data-i18n-html="c2_l1"><strong>Расчётная архитектура:</strong> пересобрал модель с чётким разделением исходных данных, правил, расчётов и контрольных проверок.</li>
+              <li data-i18n-html="c2_l2"><strong>Продуктовое разделение:</strong> предложил развести админский и менеджерский контуры, чтобы защитить мастер-данные и ускорить выпуск прайсов.</li>
+              <li data-i18n-html="c2_l3"><strong>Управление и приёмка:</strong> ставил задачи ИИ-агентам по модулям, сверял расчёты, проверял синхронизацию Excel и облачных JSON-снимков при обновлении ассортимента.</li>
             </ul>
           </div>
           <div class="panel-muted">
-            <div class="sub-heading">Реализация с ИИ и результат</div>
+            <div class="sub-heading" data-i18n="ai_impl">Реализация с ИИ и результат</div>
             <ul class="clean-list">
-              <li>Фронтенд, серверная часть на Google Apps Script и Python-скрипты сверки реализованы совместно с AI-агентами.</li>
-              <li>Выстроена безопасная схема выката новых версий с возможностью отката на предыдущий деплой и архивом бэкапов.</li>
-              <li>Оба инструмента запущены в облаке и используются в реальной работе с ассортиментом 1 000+ позиций.</li>
+              <li data-i18n="c2_r1">Фронтенд, серверная часть на Google Apps Script и Python-скрипты сверки реализованы совместно с AI-агентами.</li>
+              <li data-i18n="c2_r2">Выстроена безопасная схема выката новых версий с возможностью отката на предыдущий деплой и архивом бэкапов.</li>
+              <li data-i18n="c2_r3">Оба инструмента запущены в облаке и используются в реальной работе с ассортиментом 1 000+ позиций.</li>
             </ul>
           </div>
         </div>
@@ -1591,7 +1749,7 @@
           <span class="tag">Google Drive JSON Storage</span>
           <span class="tag">Optimistic Locking &amp; Backups</span>
           <span class="tag">XLSX Export</span>
-          <span class="tag">Python (сверка данных)</span>
+          <span class="tag" data-i18n="t_py_data">Python (сверка данных)</span>
           <span class="tag">Excel Modeling</span>
           <span class="tag">Claude &amp; Codex</span>
         </div>
@@ -1601,19 +1759,19 @@
     <!-- CASE 3: SAAS PLATFORM MVP -->
     <section id="case-saas">
       <div class="section-header">
-        <div class="section-kicker">Кейс 03 · Обезличенный продуктовый проект (NDA)</div>
-        <h2>Мультитенантная SaaS-платформа AI-сотрудников для бизнеса</h2>
+        <div class="section-kicker" data-i18n="c3_kicker">Кейс 03 · Обезличенный продуктовый проект (NDA)</div>
+        <h2 data-i18n="c3_title">Мультитенантная SaaS-платформа AI-сотрудников для бизнеса</h2>
       </div>
 
       <article class="case-card">
         <div class="case-top">
           <div>
             <div class="case-badges">
-              <span class="badge badge-mvp">Собранный MVP на dev-сервере</span>
+              <span class="badge badge-mvp" data-i18n="badge_mvp">Собранный MVP на dev-сервере</span>
               <span class="badge badge-nda">NDA · B2B SaaS</span>
             </div>
-            <h3>Веб-платформа для запуска AI-продавцов и командных AI-ассистентов</h3>
-            <p class="case-subtitle">
+            <h3 data-i18n="c3_h3">Веб-платформа для запуска AI-продавцов и командных AI-ассистентов</h3>
+            <p class="case-subtitle" data-i18n="c3_sub">
               Развитие опыта единичных внедрений в тиражируемую платформу: компании регистрируются, проходят онбординг-интервью, подключают каналы и управляют своими AI-сотрудниками в единой веб-админке со строгой изоляцией данных.
             </p>
           </div>
@@ -1621,72 +1779,72 @@
 
         <div class="case-meta-grid">
           <div>
-            <div class="meta-item-label">Формат</div>
-            <div class="meta-item-val">Мультитенантный веб-продукт (SaaS)</div>
+            <div class="meta-item-label" data-i18n="m_format">Формат</div>
+            <div class="meta-item-val" data-i18n="c3_m1">Мультитенантный веб-продукт (SaaS)</div>
           </div>
           <div>
-            <div class="meta-item-label">Ключевые модули</div>
-            <div class="meta-item-val">Админка, каналы, онбординг, evals</div>
+            <div class="meta-item-label" data-i18n="m_modules">Ключевые модули</div>
+            <div class="meta-item-val" data-i18n="c3_m2">Админка, каналы, онбординг, evals</div>
           </div>
           <div>
-            <div class="meta-item-label">Моя роль</div>
-            <div class="meta-item-val">Продуктовая архитектура, выбор решений, QA</div>
+            <div class="meta-item-label" data-i18n="m_role">Моя роль</div>
+            <div class="meta-item-val" data-i18n="c3_m3">Продуктовая архитектура, выбор решений, QA</div>
           </div>
           <div>
-            <div class="meta-item-label">Статус</div>
-            <div class="meta-item-val">MVP развёрнут на dev, добавляются фичи</div>
+            <div class="meta-item-label" data-i18n="m_status">Статус</div>
+            <div class="meta-item-val" data-i18n="c3_m4">MVP развёрнут на dev, добавляются фичи</div>
           </div>
         </div>
 
         <div class="arch-box">
-          <div class="arch-title">Архитектура платформы (MVP)</div>
-          <svg viewBox="0 0 860 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Архитектура мультитенантной AI SaaS-платформы">
-            <rect x="10" y="20" width="175" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="97" y="47" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Клиентские каналы</text>
-            <text x="97" y="67" text-anchor="middle" fill="#475569" font-size="11.5">Telegram · Web Widget</text>
+          <div class="arch-title" data-i18n="c3_arch">Архитектура платформы (MVP)</div>
+          <svg viewBox="0 0 860 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-tenant AI SaaS Architecture">
+            <rect x="10" y="20" width="175" height="68" rx="10" fill="#ffffff" stroke="#b8d5da" stroke-width="1.5"/>
+            <text x="97" y="47" text-anchor="middle" fill="#0b2229" font-size="13" font-weight="700" data-i18n="s3_n1">Клиентские каналы</text>
+            <text x="97" y="67" text-anchor="middle" fill="#39545d" font-size="11.5">Telegram · Web Widget</text>
 
-            <rect x="10" y="106" width="175" height="62" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-            <text x="97" y="132" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">Веб-админка</text>
-            <text x="97" y="151" text-anchor="middle" fill="#1d4ed8" font-size="11">Настройка · интервью · QR</text>
+            <rect x="10" y="106" width="175" height="62" rx="10" fill="#e6f3fa" stroke="#0e6088" stroke-width="1.5"/>
+            <text x="97" y="132" text-anchor="middle" fill="#083d57" font-size="13" font-weight="700" data-i18n="s3_n2">Веб-админка</text>
+            <text x="97" y="151" text-anchor="middle" fill="#0e6088" font-size="11" data-i18n="s3_n2s">Настройка · интервью · QR</text>
 
-            <path d="M185 54 H235" stroke="#0f766e" stroke-width="2" marker-end="url(#s-arrow1)"/>
-            <path d="M185 137 H235" stroke="#1d4ed8" stroke-width="2" marker-end="url(#s-arrow3)"/>
+            <path d="M185 54 H235" stroke="#0b7a8a" stroke-width="2" marker-end="url(#s-arrow1)"/>
+            <path d="M185 137 H235" stroke="#0e6088" stroke-width="2" marker-end="url(#s-arrow3)"/>
 
-            <rect x="235" y="20" width="225" height="148" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>
-            <text x="347" y="48" text-anchor="middle" fill="#064e3b" font-size="13" font-weight="700">Ядро платформы (Next.js / TS)</text>
-            <text x="347" y="72" text-anchor="middle" fill="#475569" font-size="11.5">· Очереди задач (pg-boss)</text>
-            <text x="347" y="92" text-anchor="middle" fill="#475569" font-size="11.5">· AI-продавец и AI-ассистент</text>
-            <text x="347" y="112" text-anchor="middle" fill="#475569" font-size="11.5">· Guardrails и typed tools</text>
-            <text x="347" y="132" text-anchor="middle" fill="#475569" font-size="11.5">· Передача диалога менеджеру</text>
-            <text x="347" y="152" text-anchor="middle" fill="#475569" font-size="11.5">· Интеграции Drive / Диск</text>
+            <rect x="235" y="20" width="225" height="148" rx="10" fill="#e6f6f8" stroke="#0b7a8a" stroke-width="1.5"/>
+            <text x="347" y="48" text-anchor="middle" fill="#07444f" font-size="13" font-weight="700" data-i18n="s3_n3">Ядро платформы (Next.js / TS)</text>
+            <text x="347" y="72" text-anchor="middle" fill="#39545d" font-size="11.5" data-i18n="s3_n3b1">· Очереди задач (pg-boss)</text>
+            <text x="347" y="92" text-anchor="middle" fill="#39545d" font-size="11.5" data-i18n="s3_n3b2">· AI-продавец и AI-ассистент</text>
+            <text x="347" y="112" text-anchor="middle" fill="#39545d" font-size="11.5" data-i18n="s3_n3b3">· Guardrails и typed tools</text>
+            <text x="347" y="132" text-anchor="middle" fill="#39545d" font-size="11.5" data-i18n="s3_n3b4">· Передача диалога менеджеру</text>
+            <text x="347" y="152" text-anchor="middle" fill="#39545d" font-size="11.5" data-i18n="s3_n3b5">· Интеграции Drive / Диск</text>
 
-            <path d="M460 56 H510" stroke="#0f766e" stroke-width="2" marker-end="url(#s-arrow1)"/>
-            <path d="M460 132 H510" stroke="#64748b" stroke-width="1.5" marker-end="url(#s-arrow2)"/>
+            <path d="M460 56 H510" stroke="#0b7a8a" stroke-width="2" marker-end="url(#s-arrow1)"/>
+            <path d="M460 132 H510" stroke="#5a7680" stroke-width="1.5" marker-end="url(#s-arrow2)"/>
 
-            <rect x="510" y="20" width="165" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="592" y="47" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">PostgreSQL + RLS</text>
-            <text x="592" y="68" text-anchor="middle" fill="#475569" font-size="11">Supabase · Drizzle ORM</text>
+            <rect x="510" y="20" width="165" height="72" rx="10" fill="#ffffff" stroke="#b8d5da" stroke-width="1.5"/>
+            <text x="592" y="47" text-anchor="middle" fill="#0b2229" font-size="13" font-weight="700">PostgreSQL + RLS</text>
+            <text x="592" y="68" text-anchor="middle" fill="#39545d" font-size="11">Supabase · Drizzle ORM</text>
 
-            <rect x="510" y="106" width="165" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="592" y="132" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">LLM &amp; Evals</text>
-            <text x="592" y="151" text-anchor="middle" fill="#475569" font-size="11">Сравнение моделей · тесты</text>
+            <rect x="510" y="106" width="165" height="62" rx="10" fill="#ffffff" stroke="#b8d5da" stroke-width="1.5"/>
+            <text x="592" y="132" text-anchor="middle" fill="#0b2229" font-size="13" font-weight="700">LLM &amp; Evals</text>
+            <text x="592" y="151" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s3_n5s">Сравнение моделей · тесты</text>
 
-            <rect x="695" y="20" width="155" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="772" y="48" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Контроль качества</text>
-            <text x="772" y="75" text-anchor="middle" fill="#475569" font-size="11">· Тесты изоляции</text>
-            <text x="772" y="95" text-anchor="middle" fill="#475569" font-size="11">· Диалоговые прогоны</text>
-            <text x="772" y="115" text-anchor="middle" fill="#475569" font-size="11">· Аудит стоимости</text>
-            <text x="772" y="135" text-anchor="middle" fill="#475569" font-size="11">· Дизайн-система UI</text>
+            <rect x="695" y="20" width="155" height="148" rx="10" fill="#f2f8f9" stroke="#b8d5da" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="772" y="48" text-anchor="middle" fill="#0b2229" font-size="12.5" font-weight="700" data-i18n="s3_n6">Контроль качества</text>
+            <text x="772" y="75" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s3_n6b1">· Тесты изоляции</text>
+            <text x="772" y="95" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s3_n6b2">· Диалоговые прогоны</text>
+            <text x="772" y="115" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s3_n6b3">· Аудит стоимости</text>
+            <text x="772" y="135" text-anchor="middle" fill="#39545d" font-size="11" data-i18n="s3_n6b4">· Дизайн-система UI</text>
 
             <defs>
               <marker id="s-arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7a8a"/>
               </marker>
               <marker id="s-arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5a7680"/>
               </marker>
               <marker id="s-arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e6088"/>
               </marker>
             </defs>
           </svg>
@@ -1694,31 +1852,31 @@
 
         <div class="gallery gallery-single">
           <figure class="shot-card">
-            <div class="shot-thumb" data-full="assets/saas-admin.jpg" data-caption="Веб-админка SaaS-платформы (MVP на dev): статус готовности продавца, очередь диалогов для менеджеров и встроенный чат онбординг-интервью (брендинг скрыт)">
+            <div class="shot-thumb" data-full="assets/saas-admin.jpg" data-caption-key="c3_cap1_full" data-caption="Веб-админка SaaS-платформы (MVP на dev): статус готовности продавца, очередь диалогов для менеджеров и встроенный чат онбординг-интервью (брендинг скрыт)">
               <img src="assets/saas-admin.jpg" alt="Веб-админка мультитенантной AI SaaS-платформы" loading="lazy" />
             </div>
             <figcaption class="shot-caption">
-              <span>Веб-админка и встроенный чат онбординг-интервью (MVP на dev, бренд скрыт)</span>
-              <span class="shot-zoom-hint no-print">Увеличить</span>
+              <span data-i18n="c3_cap1">Веб-админка и встроенный чат онбординг-интервью (MVP на dev, бренд скрыт)</span>
+              <span class="shot-zoom-hint no-print" data-i18n="zoom">Увеличить</span>
             </figcaption>
           </figure>
         </div>
 
         <div class="case-columns">
           <div>
-            <div class="sub-heading">Мой вклад</div>
+            <div class="sub-heading" data-i18n="my_contrib">Мой вклад</div>
             <ul class="clean-list">
-              <li><strong>Продуктовая декомпозиция:</strong> предложил разделить роли командного ассистента и клиентского продавца, продумал сценарии онбординг-интервью и перехвата диалогов менеджерами.</li>
-              <li><strong>Выбор компромиссов для MVP:</strong> сравнил импорт таблиц/документов с полноценной CRM-интеграцией и выбрал более быстрый путь к проверке ценности.</li>
-              <li><strong>Контроль качества моделей:</strong> инициировал сравнительную оценку LLM-провайдеров на единых бизнес-сценариях по качеству ответов, задержке и стоимости.</li>
-              <li><strong>Живая приёмка:</strong> тестировал сценарии настройки, чатов, ролей и интерфейса на dev-стенде, формируя точные задачи на доработку.</li>
+              <li data-i18n-html="c3_l1"><strong>Продуктовая декомпозиция:</strong> предложил разделить роли командного ассистента и клиентского продавца, продумал сценарии онбординг-интервью и перехвата диалогов менеджерами.</li>
+              <li data-i18n-html="c3_l2"><strong>Выбор компромиссов для MVP:</strong> сравнил импорт таблиц/документов с полноценной CRM-интеграцией и выбрал более быстрый путь к проверке ценности.</li>
+              <li data-i18n-html="c3_l3"><strong>Контроль качества моделей:</strong> инициировал сравнительную оценку LLM-провайдеров на единых бизнес-сценариях по качеству ответов, задержке и стоимости.</li>
+              <li data-i18n-html="c3_l4"><strong>Живая приёмка:</strong> тестировал сценарии настройки, чатов, ролей и интерфейса на dev-стенде, формируя точные задачи на доработку.</li>
             </ul>
           </div>
           <div class="panel-muted">
-            <div class="sub-heading">Реализация с ИИ и границы статуса</div>
+            <div class="sub-heading" data-i18n="c3_r_h">Реализация с ИИ и границы статуса</div>
             <ul class="clean-list">
-              <li>Техническая архитектура и кодовая база создаются совместно с AI-агентами (Claude / Codex) с проверками типов, миграций и тестами изоляции тенантов.</li>
-              <li><strong>Честный статус:</strong> на текущем этапе это собранный и развиваемый MVP на dev-сервере, не коммерческий продакшн.</li>
+              <li data-i18n="c3_r1">Техническая архитектура и кодовая база создаются совместно с AI-агентами (Claude / Codex) с проверками типов, миграций и тестами изоляции тенантов.</li>
+              <li data-i18n-html="c3_r2"><strong>Честный статус:</strong> на текущем этапе это собранный и развиваемый MVP на dev-сервере, не коммерческий продакшн.</li>
             </ul>
           </div>
         </div>
@@ -1741,60 +1899,60 @@
     <!-- BACKGROUND & SKILLS -->
     <section id="background">
       <div class="section-header">
-        <div class="section-kicker">Фундамент</div>
-        <h2>Почему мои продукты решают реальные задачи бизнеса</h2>
+        <div class="section-kicker" data-i18n="bg_kicker">Фундамент</div>
+        <h2 data-i18n="bg_title">Почему мои продукты решают реальные задачи бизнеса</h2>
       </div>
 
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>Продукт и архитектура</h3>
-          <p>Декомпозиция систем, пользовательские сценарии, BPMN, проектирование структуры данных, выбор между сложностью и скоростью запуска, критерии приёмки и релизная дисциплина.</p>
+          <h3 data-i18n="sk1_t">Продукт и архитектура</h3>
+          <p data-i18n="sk1_d">Декомпозиция систем, пользовательские сценарии, BPMN, проектирование структуры данных, выбор между сложностью и скоростью запуска, критерии приёмки и релизная дисциплина.</p>
         </div>
         <div class="skill-card">
-          <h3>AI-first разработка</h3>
-          <p>Управление AI-агентами (Claude Code, Codex), проектирование поведения и инструментов AI-ботов, мультиканальные интеграции (Telegram, Mini App, WhatsApp, веб-виджеты), evals, локальный AI (Ollama, ComfyUI).</p>
+          <h3 data-i18n="sk2_t">AI-first разработка</h3>
+          <p data-i18n="sk2_d">Управление AI-агентами (Claude Code, Codex), проектирование поведения и инструментов AI-ботов, мультиканальные интеграции (Telegram, Mini App, WhatsApp, веб-виджеты), evals, локальный AI (Ollama, ComfyUI).</p>
         </div>
         <div class="skill-card">
-          <h3>Операционный бэкграунд</h3>
-          <p>16+ лет в B2B-продажах, закупках, логистике (команды до 25 человек), планировании производства и финансовом анализе. Экономическое образование, уверенный Excel и 1С:УПП 8.</p>
+          <h3 data-i18n="sk3_t">Операционный бэкграунд</h3>
+          <p data-i18n="sk3_d">16+ лет в B2B-продажах, закупках, логистике (команды до 25 человек), планировании производства и финансовом анализе. Экономическое образование, уверенный Excel и 1С:УПП 8.</p>
         </div>
       </div>
 
       <div class="timeline">
-        <div class="timeline-title">Релевантный опыт работы</div>
+        <div class="timeline-title" data-i18n="tl_title">Релевантный опыт работы</div>
         <div class="timeline-list">
           <div class="timeline-item">
-            <div class="timeline-period">Июль 2026 — н.в.</div>
+            <div class="timeline-period" data-i18n="tl1_p">Июль 2026 — н.в.</div>
             <div>
-              <div class="timeline-role">Проектирование и запуск AI-продуктов и веб-инструментов · Проектная практика</div>
-              <div class="timeline-desc">Полный цикл со стороны продукта и архитектуры: мультиканальный ИИ-продавец с Telegram Mini App (GAUDI), два облачных веб-инструмента для ценообразования на 1 000+ SKU, MVP мультитенантной SaaS-платформы AI-сотрудников.</div>
+              <div class="timeline-role" data-i18n="tl1_r">Проектирование и запуск AI-продуктов и веб-инструментов · Проектная практика</div>
+              <div class="timeline-desc" data-i18n="tl1_d">Полный цикл со стороны продукта и архитектуры: мультиканальный ИИ-продавец с Telegram Mini App (GAUDI), два облачных веб-инструмента для ценообразования на 1 000+ SKU, MVP мультитенантной SaaS-платформы AI-сотрудников.</div>
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-period">2017 — 2026</div>
             <div>
-              <div class="timeline-role">Частная практика: финансовый анализ, расчётные модели и технический сервис</div>
-              <div class="timeline-desc">Удалённый управленческий и финансовый анализ для заказчиков (маржинальность, оборачиваемость, денежные потоки, прикладная автоматизация отчётности); самостоятельный технический сервис (ремонт электроники, 3D-печать, Fusion 360).</div>
+              <div class="timeline-role" data-i18n="tl2_r">Частная практика: финансовый анализ, расчётные модели и технический сервис</div>
+              <div class="timeline-desc" data-i18n="tl2_d">Удалённый управленческий и финансовый анализ для заказчиков (маржинальность, оборачиваемость, денежные потоки, прикладная автоматизация отчётности); самостоятельный технический сервис (ремонт электроники, 3D-печать, Fusion 360).</div>
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-period">2020 — 2021</div>
             <div>
-              <div class="timeline-role">Специалист группы технических писателей (департамент разработки) · ООО «Хайтэк»</div>
-              <div class="timeline-desc">Описание бизнес-процессов в BPMN, подготовка и актуализация технической документации и инструкций по проектам разработки.</div>
+              <div class="timeline-role" data-i18n="tl3_r">Специалист группы технических писателей (департамент разработки) · ООО «Хайтэк»</div>
+              <div class="timeline-desc" data-i18n="tl3_d">Описание бизнес-процессов в BPMN, подготовка и актуализация технической документации и инструкций по проектам разработки.</div>
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-period">2007 — 2017</div>
             <div>
-              <div class="timeline-role">Операционное управление, логистика, планирование производства и B2B-продажи</div>
-              <div class="timeline-desc">Зам. директора по планированию производства; руководитель транспортной логистики (~25 водителей) и интернет-магазина на 1 500+ SKU (спроектировал логику планирования транспорта в Excel и перенёс в 1С со штатным программистом, снижение затрат на ГСМ на 25–30%); руководство операционным подразделением (16 человек) и участие во внедрении 1С:УТ; интернет-маркетинг (SEO, контекст) и B2B-продажи.</div>
+              <div class="timeline-role" data-i18n="tl4_r">Операционное управление, логистика, планирование производства и B2B-продажи</div>
+              <div class="timeline-desc" data-i18n="tl4_d">Зам. директора по планированию производства; руководитель транспортной логистики (~25 водителей) и интернет-магазина на 1 500+ SKU (спроектировал логику планирования транспорта в Excel и перенёс в 1С со штатным программистом, снижение затрат на ГСМ на 25–30%); руководство операционным подразделением (16 человек) и участие во внедрении 1С:УТ; интернет-маркетинг (SEO, контекст) и B2B-продажи.</div>
             </div>
           </div>
         </div>
         <div class="meta-strip">
-          <div><strong>Образование:</strong> высшее экономическое (Экономика труда, 2013)</div>
-          <div><strong>Языки:</strong> Русский (родной) · Английский (техдокументация и промпты, базовый разговорный)</div>
+          <div data-i18n-html="meta_edu"><strong>Образование:</strong> высшее экономическое (Экономика труда, 2013)</div>
+          <div data-i18n-html="meta_lang"><strong>Языки:</strong> Русский (родной) · Английский (техдокументация и промпты, базовый разговорный)</div>
         </div>
       </div>
     </section>
@@ -1802,8 +1960,8 @@
     <!-- FOOTER / CONTACTS -->
     <section id="contacts" class="footer-card">
       <div>
-        <h2>Открыт к обсуждению удалённых ролей</h2>
-        <p>AI Product Engineer · Создатель веб-продуктов и AI-систем (полная занятость, удалённо)</p>
+        <h2 data-i18n="ft_h">Открыт к обсуждению удалённых ролей</h2>
+        <p data-i18n="ft_p">AI Product Engineer · Создатель веб-продуктов и AI-систем (полная занятость, удалённо)</p>
       </div>
       <div class="footer-contacts">
         <a class="btn btn-primary" href="https://t.me/Art_Bio" target="_blank" rel="noopener noreferrer">Telegram: @Art_Bio</a>
@@ -1813,7 +1971,7 @@
   </main>
 
   <!-- Lightbox modal for screenshots -->
-  <div id="lightbox" class="lightbox no-print" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+  <div id="lightbox" class="lightbox no-print" role="dialog" aria-modal="true" aria-label="Screenshot preview">
     <div class="lightbox-inner">
       <img id="lightbox-img" src="" alt="" />
       <div id="lightbox-caption" class="lightbox-caption"></div>
@@ -1822,14 +1980,285 @@
 
   <script>
     (function () {
-      const lb = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lightbox-img');
-      const lbCap = document.getElementById('lightbox-caption');
+      /* 1. Deterministic smooth contour rings (isolines backdrop) */
+      function buildRing(radius, index) {
+        var pts = [], count = 14;
+        for (var i = 0; i < count; i++) {
+          var a = (i / count) * Math.PI * 2;
+          var r = radius * (1 + 0.085 * Math.sin(2 * a + 0.6) + 0.05 * Math.sin(3 * a + 1.9 + index * 0.3) + 0.022 * Math.sin(5 * a - 0.8));
+          pts.push([500 + r * Math.cos(a), 500 + r * Math.sin(a) * 0.86]);
+        }
+        var at = function (idx) { return pts[(idx + count) % count]; };
+        var f = function (n) { return Math.round(n * 10) / 10; };
+        var d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]);
+        for (var j = 0; j < count; j++) {
+          var p0 = at(j - 1), p1 = at(j), p2 = at(j + 1), p3 = at(j + 2);
+          d += 'C' + f(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f(p1[1] + (p2[1] - p0[1]) / 6)
+             + ' ' + f(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f(p2[1] - (p3[1] - p1[1]) / 6)
+             + ' ' + f(p2[0]) + ' ' + f(p2[1]);
+        }
+        return d + 'Z';
+      }
+
+      var radii = [150, 205, 258, 309, 358, 405, 450, 493];
+      var svgNS = 'http://www.w3.org/2000/svg';
+      function fillIso(id, sandIdx) {
+        var svg = document.getElementById(id);
+        if (!svg) return;
+        radii.forEach(function (rad, idx) {
+          var p = document.createElementNS(svgNS, 'path');
+          p.setAttribute('d', buildRing(rad, idx));
+          if (idx === sandIdx) p.setAttribute('class', 'iso-sand');
+          svg.appendChild(p);
+        });
+      }
+      fillIso('iso-a', 5);
+      fillIso('iso-b', -1);
+
+      /* 2. RU / EN Internationalization */
+      var EN = {
+        _title: 'Artem Piskulin — AI Product Engineer | Portfolio',
+        _pdf: 'Artem_Piskulin_Portfolio_EN.pdf',
+        brand_name: 'Artem Piskulin',
+        nav_approach: 'Approach',
+        nav_pricing: 'EU Pricing',
+        nav_experience: 'Experience',
+        btn_pdf: 'Download PDF',
+        hero_eyebrow: 'Open to remote roles · AI-first product engineering',
+        hero_title: 'Artem Piskulin — designing & shipping web products and AI systems',
+        hero_lead: 'I build working digital products end-to-end — from business problem and system architecture to live deployment — orchestrating AI coding agents (Claude Code, Codex). Combining 16+ years of operations, sales, and logistics background with a modern AI-first delivery workflow.',
+        stat1_val: '3 systems in 2026',
+        stat1_lbl: '2 live B2B production systems + 1 multi-tenant AI SaaS MVP deployed on dev',
+        stat2_val: 'AI-first delivery',
+        stat2_lbl: 'Architecture, decomposition, agent specs & acceptance criteria, QA, and safe releases',
+        stat3_val: '16+ yrs operations',
+        stat3_lbl: 'Deep understanding of sales, procurement, logistics, and finance — building tools teams actually use',
+        btn_cases: 'View cases',
+        btn_contact: 'Contact',
+        hero_meta: 'Remote · UTC+3 (Europe/Moscow)',
+        app_kicker: 'Workflow',
+        app_title: 'How I build products',
+        app1_t: 'Product & Architecture',
+        app1_d: 'Break down business problems, design user flows, roles, data structures, and component boundaries.',
+        app2_t: 'AI Agent Direction',
+        app2_d: 'Work with Claude Code and Codex as an engineering team: clear specs, constraints, and verifiable acceptance criteria.',
+        app3_t: 'Testing & QA',
+        app3_d: 'Validate real flows across channels and UI, triage bug reports, benchmark LLM latency, quality, and cost.',
+        app4_t: 'Safe Releases',
+        app4_d: 'Maintain release discipline: backups, versioning, automated checks, and smoke tests before shipping.',
+        honest_note: '<strong>Transparent positioning:</strong> code is written by AI coding agents to my specifications and architectural requirements; I do not position myself as a traditional manual-coding engineer. My value is turning complex business requirements into reliable, shipped web products fast.',
+        badge_prod: 'Live Production',
+        badge_mvp: 'Deployed Dev MVP',
+        m_client: 'Client',
+        m_channels: 'Channels',
+        m_role: 'My Role',
+        m_status: 'Status',
+        m_scale: 'Scale',
+        m_artifacts: 'Deliverables',
+        m_format: 'Format',
+        m_modules: 'Core Modules',
+        my_contrib: 'My Contribution',
+        ai_impl: 'AI-Assisted Implementation & Outcome',
+        zoom: 'Expand',
+
+        c1_kicker: 'Case 01 · Public Project',
+        c1_title: 'Multichannel AI Sales Agent & Manager Workspace',
+        c1_h3: 'AI Agent Tony + Telegram Team Workspace + Mini App Analytics',
+        c1_sub: 'Advises customers across a 900+ SKU catalog in 8 languages, calculates materials and adhesive, captures leads, and hands off to managers — with unified team oversight and analytics in Telegram.',
+        c1_m1: 'GAUDI Decor (architectural decor, EU)',
+        c1_m2: 'Web, Telegram, WhatsApp, e-mail',
+        c1_m3: 'Product, architecture, AI specs, QA, releases',
+        c1_m4: 'Live in production, 490+ commits',
+        c1_arch: 'System Architecture',
+        s1_n1: 'Customer (4 channels)',
+        s1_n1s: 'Web · Telegram · WA · Mail',
+        s1_n2: 'AI Agent Tony',
+        s1_n2s: 'n8n + OpenAI API · calculators',
+        s1_n3: 'Data Layer',
+        s1_n3s: 'Airtable (catalog) · Supabase',
+        s1_n4: 'Manager Workspace (Telegram)',
+        s1_n4s: 'Topic per client · takeover · 08:00 digest',
+        s1_n5s: 'Funnel · channels · roles · costs',
+        s1_ret1: 'Manager reply',
+        s1_ret2: '→ client channel',
+        c1_cap1: 'Manager workspace in Telegram (client PII redacted)',
+        c1_cap1_full: 'Manager workspace in Telegram: per-client topics with status icons, daily digest, and human handoff (client PII redacted)',
+        c1_cap2: 'Telegram Mini App: channel & widget analytics',
+        c1_cap2_full: 'Telegram Mini App: channel breakdown, web widget funnel events, and traffic timeline',
+        c1_try_h: 'Try it live at <a href="https://gaudidecor.eu" target="_blank" rel="noopener noreferrer">gaudidecor.eu</a>',
+        c1_try_b: 'Open the site, click the chat icon at bottom-right (above Telegram/WhatsApp), accept consent, and try: <code>Show me cornices for a 3 m ceiling</code>, then <code>Calculate roughly how much I need</code>.',
+        c1_l1: '<strong>Product & flows:</strong> designed the consultation funnel, material/adhesive calculation logic, lead capture, and manager handoff.',
+        c1_l2: '<strong>Team workspace:</strong> designed the "1 client = 1 Telegram topic" workflow with status icons, one-click takeover, 60-min auto-return, and morning digests.',
+        c1_l3: '<strong>Analytics & roles:</strong> designed the Mini App dashboard (funnel, filters, owner vs manager roles hiding API spend from managers).',
+        c1_l4: '<strong>Reliability & releases:</strong> defined failover rules (alert to team + auto-hide web widget on outage), tested all channels, triaged <code>/bug</code> reports.',
+        c1_r1: 'Code, n8n workflows, and build/release scripts were created via Claude Code and Codex to my specs and acceptance criteria.',
+        c1_r2: 'Automated live-system checks and smoke tests run before deployment so updates do not break production.',
+        c1_r3: 'LLM models were benchmarked for latency and cost; live API spend is visible to the owner in the dashboard.',
+        t_py_rel: 'Python (release scripts)',
+
+        c2_kicker: 'Case 02 · Anonymized B2B Project (NDA)',
+        c2_title: 'Cloud Pricing Engine & Regional Price-List Tools',
+        c2_nda: 'NDA · European B2B Distributor',
+        c2_h3: 'Rebuilt Pricing Model (1,000+ SKUs) + Two Connected Web Apps',
+        c2_sub: 'Replaced error-prone manual Excel workflows by separating pricing administration from sales managers and moving assortment control, market scenarios, and price-list generation into cloud web apps.',
+        c2_m1: '1,000+ SKUs across multiple EU markets',
+        c2_m2: '2 web apps + master Excel model',
+        c2_m3: 'Pricing logic, architecture, UX, releases',
+        c2_m4: 'Live in production',
+        c2_arch: 'Two-App Architecture',
+        s2_n1: 'Master Excel Model',
+        s2_n1s: 'Inputs · rules · checks',
+        s2_n2: 'Web App 1 (Admin)',
+        s2_n2s: 'Pricing & assortment builder',
+        s2_n2b1: '· Add/remove SKUs in browser',
+        s2_n2b2: '· Market & logistics scenarios',
+        s2_n2b3: '· Backups & optimistic locking',
+        s2_n3s: 'snapshot + validator',
+        s2_n4: 'Web App 2',
+        s2_n4s: 'For Sales Managers',
+        s2_n4b1: '· Regional dealer price lists',
+        s2_n4b2: '· Safe XLSX export',
+        c2_t1_h: '1. Pricing Builder (Admin App)',
+        c2_t1_p: 'Manage assortment (add/remove SKUs) directly in cloud <code>snapshot.json</code>, simulate country & logistics scenarios, fetch reference prices, prevent overwrite conflicts via <code>meta.rev</code> optimistic locking, and rotate backups automatically.',
+        c2_t2_h: '2. Regional Price-List Builder (Manager App)',
+        c2_t2_p: 'Separate web app reading only the validated master file. Managers generate client-ready XLSX price lists in seconds without seeing internal cost structures or risking broken formulas.',
+        c2_cap1: 'Admin Pricing Builder (SKUs & commercial figures redacted)',
+        c2_cap1_full: 'Admin Pricing Builder: visual cost/margin structure across 1,034 SKUs, country scenarios, and filters (SKUs and prices redacted)',
+        c2_cap2: 'Manager Price-List Builder (discount caps redacted)',
+        c2_cap2_full: 'Manager Price-List Builder: dealer selection, category discounts with threshold guards, and XLSX export (caps redacted)',
+        c2_l1: '<strong>Model architecture:</strong> rebuilt the pricing workbook with strict separation of inputs, rules, calculations, and integrity checks.',
+        c2_l2: '<strong>Product separation:</strong> proposed splitting admin and manager apps to protect master data and speed up quote/price-list turnaround.',
+        c2_l3: '<strong>Delivery & verification:</strong> directed AI agents by module, reconciled calculations, and verified Excel-to-cloud JSON sync across assortment updates.',
+        c2_r1: 'Frontend, Google Apps Script backend, and Python reconciliation scripts were built jointly with AI coding agents.',
+        c2_r2: 'Safe release workflow with versioned rollback deployments and automated backup archives.',
+        c2_r3: 'Both cloud tools are live and actively used to manage a 1,000+ SKU catalog.',
+        t_py_data: 'Python (data reconciliation)',
+
+        c3_kicker: 'Case 03 · Anonymized Product Project (NDA)',
+        c3_title: 'Multi-Tenant AI Workforce SaaS Platform',
+        c3_h3: 'Web Platform for Launching AI Sales Agents & Team Assistants',
+        c3_sub: 'Productized single-client AI agent architecture into a multi-tenant SaaS platform: businesses sign up, complete an AI onboarding interview, connect channels, and manage agents in one isolated admin panel.',
+        c3_m1: 'Multi-tenant web product (SaaS)',
+        c3_m2: 'Admin UI, channels, onboarding, evals',
+        c3_m3: 'Product architecture, trade-offs, QA',
+        c3_m4: 'MVP deployed on dev, actively expanding',
+        c3_arch: 'Platform Architecture (MVP)',
+        s3_n1: 'Client Channels',
+        s3_n2: 'Web Admin UI',
+        s3_n2s: 'Setup · interview · QR',
+        s3_n3: 'Platform Core (Next.js / TS)',
+        s3_n3b1: '· Job queues (pg-boss)',
+        s3_n3b2: '· AI seller & team assistant',
+        s3_n3b3: '· Guardrails & typed tools',
+        s3_n3b4: '· Human handoff routing',
+        s3_n3b5: '· Cloud drive integrations',
+        s3_n5s: 'Model benchmarks · tests',
+        s3_n6: 'Quality & Safety',
+        s3_n6b1: '· Tenant isolation tests',
+        s3_n6b2: '· Dialogue replay suites',
+        s3_n6b3: '· Token cost tracking',
+        s3_n6b4: '· UI design system',
+        c3_cap1: 'Web admin panel & live onboarding interview chat (Dev MVP, branding redacted)',
+        c3_cap1_full: 'SaaS Web Admin (Dev MVP): seller readiness tracker, manager handoff queue, and interactive onboarding interview chat (branding redacted)',
+        c3_l1: '<strong>Product decomposition:</strong> proposed separating internal team assistant from customer-facing seller, designed onboarding interview and manager takeover flows.',
+        c3_l2: '<strong>MVP trade-offs:</strong> compared spreadsheet/document import against full CRM integration and chose the faster path to validate user value.',
+        c3_l3: '<strong>Model evaluation:</strong> initiated structured LLM provider benchmarks across shared business scenarios for quality, latency, and API cost.',
+        c3_l4: '<strong>Live QA:</strong> tested onboarding, chat flows, roles, and UI on the dev environment to drive iterative fixes.',
+        c3_r_h: 'AI Implementation & Honest Status',
+        c3_r1: 'Architecture and codebase are built with AI agents (Claude / Codex), backed by typechecks, SQL migrations, and tenant isolation tests.',
+        c3_r2: '<strong>Honest status:</strong> currently a working, evolving MVP deployed on a dev server — not a commercial production launch yet.',
+
+        bg_kicker: 'Foundation',
+        bg_title: 'Why my products solve real business problems',
+        sk1_t: 'Product & Architecture',
+        sk1_d: 'System decomposition, user journeys, BPMN, data modeling, pragmatic scope trade-offs, acceptance criteria, and release discipline.',
+        sk2_t: 'AI-First Delivery',
+        sk2_d: 'Orchestrating AI coding agents (Claude Code, Codex), designing agent behavior & tool calling, multichannel integrations (Telegram, Mini App, WhatsApp, widgets), evals, local AI (Ollama, ComfyUI).',
+        sk3_t: 'Operations Background',
+        sk3_d: '16+ years in B2B sales, procurement, logistics (teams up to 25), production planning, and financial analysis. Economics degree, advanced Excel, 1C ERP power user.',
+        tl_title: 'Relevant Experience',
+        tl1_p: 'Jul 2026 — Present',
+        tl1_r: 'AI Product & Web Tool Engineering · Project Practice',
+        tl1_d: 'End-to-end product & architecture ownership: live multichannel AI seller with Telegram Mini App (GAUDI), two cloud pricing web apps for 1,000+ SKUs, and a multi-tenant AI SaaS MVP.',
+        tl2_r: 'Independent Practice: Financial Analysis, Pricing Models & Tech Service',
+        tl2_d: 'Remote financial & management analysis for clients (margins, turnover, cash flow, automated reporting tools); independent electronics repair & 3D printing (Fusion 360).',
+        tl3_r: 'Technical Writer (Software Development Dept) · Hitech LLC',
+        tl3_d: 'Mapped business processes in BPMN, authored and maintained technical documentation and project guides.',
+        tl4_r: 'Operations Management, Logistics, Production Planning & B2B Sales',
+        tl4_d: 'Deputy Director of Production Planning; Head of Transport Logistics (~25 drivers) & 1,500+ SKU e-commerce store (designed transport planning logic in Excel and ported it into 1C with an in-house developer, cutting fuel costs by 25–30%); managed 16-person retail ops and 1C ERP rollout; digital marketing & B2B sales.',
+        meta_edu: '<strong>Education:</strong> B.S. in Economics (Labor Economics, 2013)',
+        meta_lang: '<strong>Languages:</strong> Russian (native) · English (technical docs & async written; basic spoken)',
+        ft_h: 'Open to remote opportunities',
+        ft_p: 'AI Product Engineer · Web Products & AI Systems Builder (Full-time, Remote)'
+      };
+
+      var RU_CACHE = {};
+      var RU_HTML_CACHE = {};
+      var RU_CAP_CACHE = {};
+
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        RU_CACHE[el.getAttribute('data-i18n')] = el.textContent;
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+        RU_HTML_CACHE[el.getAttribute('data-i18n-html')] = el.innerHTML;
+      });
+      document.querySelectorAll('[data-caption-key]').forEach(function (el) {
+        RU_CAP_CACHE[el.getAttribute('data-caption-key')] = el.getAttribute('data-caption');
+      });
+      var RU_TITLE = document.title;
+
+      function applyLang(lang) {
+        var isEn = lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'ru';
+        document.title = isEn ? EN._title : RU_TITLE;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          el.textContent = isEn && EN[k] !== undefined ? EN[k] : RU_CACHE[k];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n-html');
+          el.innerHTML = isEn && EN[k] !== undefined ? EN[k] : RU_HTML_CACHE[k];
+        });
+        document.querySelectorAll('[data-caption-key]').forEach(function (el) {
+          var k = el.getAttribute('data-caption-key');
+          el.setAttribute('data-caption', isEn && EN[k] !== undefined ? EN[k] : RU_CAP_CACHE[k]);
+        });
+
+        var pdfBtn = document.getElementById('pdf-btn');
+        if (pdfBtn) pdfBtn.setAttribute('href', isEn ? EN._pdf : 'Artem_Piskulin_Portfolio.pdf');
+
+        document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+        });
+
+        try { localStorage.setItem('portfolio_lang', lang); } catch (e) {}
+      }
+
+      document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-set-lang'));
+        });
+      });
+
+      var urlLang = new URLSearchParams(window.location.search).get('lang');
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('portfolio_lang'); } catch (e) {}
+      if (urlLang === 'en' || urlLang === 'ru') {
+        applyLang(urlLang);
+      } else if (savedLang === 'en') {
+        applyLang('en');
+      }
+
+      /* 3. Lightbox modal */
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbCap = document.getElementById('lightbox-caption');
 
       document.querySelectorAll('.shot-thumb[data-full]').forEach(function (el) {
         el.addEventListener('click', function () {
           lbImg.src = el.getAttribute('data-full');
-          lbImg.alt = el.querySelector('img')?.alt || '';
+          lbImg.alt = el.querySelector('img') ? el.querySelector('img').alt : '';
           lbCap.textContent = el.getAttribute('data-caption') || '';
           lb.classList.add('open');
         });
