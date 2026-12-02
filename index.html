@@ -82,75 +82,44 @@
 
     .iso-svg {
       position: absolute;
-      width: 138vmax;
-      height: 138vmax;
       overflow: visible;
       fill: none;
       stroke: var(--decor-contour);
-      stroke-width: 1.35;
-      vector-effect: non-scaling-stroke;
+      stroke-width: 1.1;
       will-change: transform;
-    }
-
-    .iso-svg path {
-      vector-effect: non-scaling-stroke;
+      transform: translateZ(0);
     }
 
     .iso-a {
-      right: -56vmax;
-      top: -62vmax;
-      opacity: 0.72;
-      animation: isoTurn 110s linear infinite;
+      width: 66vmax;
+      height: 66vmax;
+      right: -22vmax;
+      top: -22vmax;
+      opacity: 0.65;
+      animation: isoTurn 320s linear infinite;
     }
 
     .iso-b {
-      left: -68vmax;
-      bottom: -80vmax;
-      opacity: 0.56;
-      animation: isoTurn 145s linear infinite reverse;
+      width: 60vmax;
+      height: 60vmax;
+      left: -24vmax;
+      bottom: -24vmax;
+      opacity: 0.52;
+      animation: isoTurn 420s linear infinite reverse;
     }
 
     .iso-sand {
       stroke: var(--decor-sand);
-      stroke-width: 1.6;
+      stroke-width: 1.35;
     }
 
     @keyframes isoTurn {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    @supports (animation-timeline: scroll()) {
-      .parallax-slow,
-      .parallax-fast {
-        will-change: transform;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root block);
-      }
-      .parallax-slow {
-        animation-name: riseSlow;
-      }
-      .parallax-fast {
-        animation-name: riseFast;
-      }
-    }
-
-    @keyframes riseSlow {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(0, -8vh, 0); }
-    }
-
-    @keyframes riseFast {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(0, -20vh, 0) rotate(-5deg); }
+      from { transform: rotate(0deg) translateZ(0); }
+      to { transform: rotate(360deg) translateZ(0); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .iso-svg,
-      .parallax-slow,
-      .parallax-fast {
+      .iso-svg {
         animation: none !important;
       }
     }
@@ -276,15 +245,13 @@
       padding: 36px 24px 80px;
     }
 
-    /* Frosted Glass Surfaces */
+    /* Clean elevated surfaces (no per-card backdrop-filter blur to keep 60fps smooth) */
     .hero,
     .case-card,
     .approach-card,
     .skill-card,
     .timeline {
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
     }
 
