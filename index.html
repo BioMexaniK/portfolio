@@ -162,19 +162,66 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
       font-size: 14px;
     }
 
-    .nav-links a:not(.btn) {
+    .nav-links a:not(.btn):not(.case-pill-btn) {
       color: var(--text-secondary);
       font-weight: 500;
     }
 
-    .nav-links a:not(.btn):hover {
+    .nav-links a:not(.btn):not(.case-pill-btn):hover {
       color: var(--accent);
       text-decoration: none;
+    }
+
+    .cases-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(11, 122, 138, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 5px 3px 11px;
+    }
+
+    .cases-group-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 3px;
+    }
+
+    .case-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(11, 122, 138, 0.16);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .case-pill-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+      margin: 0 2px;
     }
 
     .lang-switch {
@@ -1348,10 +1395,14 @@
       <div class="brand"><span data-i18n="brand_name" style="color:var(--text);margin-left:0;font-weight:700;">Артём Пискулин</span> <span>· AI Product Engineer</span></div>
       <nav class="nav-links">
         <a href="#approach" data-i18n="nav_approach">Подход</a>
-        <a href="#case-gaudi" data-i18n="nav_c1">Кейс 1</a>
-        <a href="#case-pricing" data-i18n="nav_c2">Кейс 2</a>
-        <a href="#case-saas" data-i18n="nav_c3">Кейс 3</a>
+        <div class="cases-group" role="group" aria-label="Cases">
+          <span class="cases-group-label" data-i18n="nav_cases_lbl">Кейсы</span>
+          <a class="case-pill-btn" href="#case-gaudi" title="GAUDI — ИИ-продавец и Mini App">1</a>
+          <a class="case-pill-btn" href="#case-pricing" title="Облачная система ценообразования ЕС">2</a>
+          <a class="case-pill-btn" href="#case-saas" title="Мультитенантная AI SaaS-платформа (MVP)">3</a>
+        </div>
         <a href="#background" data-i18n="nav_experience">Опыт</a>
+        <span class="nav-divider no-print" aria-hidden="true"></span>
         <div class="lang-switch no-print" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn active" data-set-lang="ru">RU</button>
           <button type="button" class="lang-btn" data-set-lang="en">EN</button>
@@ -1988,9 +2039,7 @@
         _pdf: 'Artem_Piskulin_Portfolio_EN.pdf',
         brand_name: 'Artem Piskulin',
         nav_approach: 'Approach',
-        nav_c1: 'Case 1',
-        nav_c2: 'Case 2',
-        nav_c3: 'Case 3',
+        nav_cases_lbl: 'Cases',
         nav_experience: 'Experience',
         btn_pdf: 'Download PDF',
         hero_eyebrow: 'Open to remote roles · AI-first product engineering',
